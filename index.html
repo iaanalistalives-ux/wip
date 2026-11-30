@@ -1770,7 +1770,7 @@ html[data-tema="oscuro"] #btnAtras{background:#112A25!important;color:#3CC495!im
         if (!cliente) pr.push('sin cliente');
         if (!fReq) pr.push('sin fecha requerida, no se pudo calcular XF REAL');
         if (!o.fase) pr.push('sin fase');
-        else if (!_faseEnLista(o.fase)) pr.push('la fase "' + o.fase + '" no esta en la lista de fases: se graba igual, avisa a Desarrollo');
+        else if (!_faseEnLista(o.fase)) pr.push('la fase "' + o.fase + '" no esta en la lista de fases: esta fila NO se grabara. Avisa a Desarrollo para que la agregue');
         if (existen[_norm(o.orden)]) pr.push('el ORDEN ' + o.orden + ' YA EXISTE');
         if (enLote[_norm(o.orden)]) pr.push('ORDEN repetido dentro de este pegado');
         /* Errores de fórmula copiados del Excel (#N/A, #ERROR!...): esa fila no se graba */
