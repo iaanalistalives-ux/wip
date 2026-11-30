@@ -49,6 +49,7 @@ Según las entradas por el portal de los últimos 30 días al 21/10/2026: 9 pers
 - WIP: lo decide `wm_inicio` (área o áreas que registra cada persona y si es de Desarrollo). Sin área, la pantalla abre solo para consultar; comercial y moldes se pueden mirar siempre.
 - Telas: lo decide `tl_inicio` con el rol DESARROLLO, CORTE o VER (solo consulta y Excel).
 - A Sistemas: `wm_inicio` (con `wm_ve_`) y `tl_rol_` son las piezas que reemplazan con su seguridad.
+- Migración separada de Encogimiento (decisión de Christian, 30/11/2026): el WIP de Muestras y el Sistema de Encogimiento (`lives-encogimiento`) van por separado al migrar, cada uno con su propio paquete para Sistemas; el WIP existe desde mucho antes. No se juntan en un solo paquete.
 
 ## Pendientes vistos al escribir esto (21/10/2026)
 - El Excel del WIP sale con SheetJS (sin formato LIVES); el de Telas ya tiene formato LIVES.
