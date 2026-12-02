@@ -55,3 +55,6 @@ Según las entradas por el portal de los últimos 30 días al 21/10/2026: 9 pers
 ## Pendientes vistos al escribir esto (21/10/2026)
 - El Excel del WIP sale con SheetJS (sin formato LIVES); el de Telas ya tiene formato LIVES.
 - Comentarios viejos que hablan de Apps Script y Sheet (incluida la nota de `URL_TELAS` en `index.html`).
+
+## Botones por persona (desde el 02/12/2026)
+Bloque `lives-botones` (id `lsBotJs`) en `index.html`, `telas.html`; cada pantalla declara sus botones en `window.LS_BOT`. Códigos `TEL-`, `WCO-`, `WCS-`, `WIN-`, `WIP-`, `WMO-`, `WNG-`, `WPR-`, `WSE-` en `registra_herramientas` (modo `boton`); quién los tiene, en `bot_permisos`; puerta `bot_api`. Se manejan en el Administrador de usuarios. Mientras `libre_hoy` sea verdadero solo anotan el uso, no bloquean. Es candado de pantalla: lo que guarda conserva además su permiso. Si se cambia el texto, id u `onclick` de un botón, revisar su selector.
