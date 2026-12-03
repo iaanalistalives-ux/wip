@@ -940,6 +940,135 @@ html.lsPoOn body>*:not(#lsPo){visibility:hidden!important}
   .filaPE .derBQ{display:flex;flex-direction:column;gap:8px;min-width:210px;}
   .filaPE .derBQ .impr{align-self:stretch;padding:9px 16px;}
   .filaPE .impr{align-self:flex-end;text-align:center;}
+  .ficha.cgFicha{max-width:1280px;}
+  .cgCtrl{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;}
+  .cgCtrl .campo{margin:0;}
+  .cgCtrl .campo select,.cgCtrl .campo input{min-width:0;}
+  .cgLey{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--gris);margin:10px 0 8px;}
+  .cgLey i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px;}
+  .cgLey i.lin{width:3px;background:var(--alerta);}
+  .cgGrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start;}
+  @media (max-width:920px){ .cgGrid{grid-template-columns:minmax(0,1fr);} }
+  .cgFila{display:grid;grid-template-columns:140px minmax(0,1fr) 215px;gap:10px;align-items:center;
+          padding:8px 6px;border-bottom:1px solid var(--linea);font-size:13px;}
+  .cgFila.toca{cursor:pointer;} .cgFila.toca:hover{background:var(--fondo);}
+  .cgFila.cgTot{background:var(--fondo);border-radius:8px;}
+  .cgFila.cgTot .cgBarra{background:#fff;}
+  .cgFila.cgResalta{background:#E3F4EC;box-shadow:inset 4px 0 0 #10B981;}
+  .cgFila.cgResalta.toca:hover{background:#D5EFE3;}
+  .cgNv{font-size:12px;color:var(--ok);font-weight:bold;}
+  .cgNv i{display:inline-block;width:9px;height:9px;border-radius:2px;background:#10B981;margin-right:5px;vertical-align:-1px;}
+  .cgVista{display:flex;border:1px solid var(--linea);border-radius:10px;overflow:hidden;background:#fff;}
+  .cgVista button{border:none;background:#fff;padding:11px 14px;font-family:inherit;font-size:14px;cursor:pointer;color:var(--gris);}
+  .cgVista button.on{background:var(--ok);color:#fff;font-weight:bold;}
+  .cgSemHead{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--fondo);border-radius:8px;
+             padding:7px 10px;margin-top:10px;font-size:13px;color:var(--azul);cursor:pointer;}
+  .cgSemHead > span:last-child{color:var(--texto);}
+  .cgSemHead.cgResalta{background:#D1FAE5;box-shadow:inset 4px 0 0 #10B981;}
+  .cgCardR{font-size:12px;color:var(--gris);margin-bottom:3px;}
+  .cgGris{color:var(--gris);font-size:12.5px;}
+  .cgPr{font-weight:bold;font-size:13px;color:var(--texto);}
+  .cgCard{cursor:pointer;}
+  .cgAntes{font-size:12px;color:var(--gris);}
+  .cgPie{position:sticky;bottom:-12px;z-index:2;margin:12px -12px -12px;padding:10px 12px;background:#fff;
+         border-top:1px solid var(--linea);border-radius:0 0 12px 12px;box-shadow:0 -4px 10px rgba(14,59,54,.08);
+         display:flex;gap:8px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13px;}
+  .cgPie small{color:var(--gris);}
+  .cgConfFondo{position:fixed;inset:0;z-index:10000;background:rgba(14,59,54,.55);display:flex;align-items:flex-start;
+               justify-content:center;overflow:auto;padding:40px 12px;font-family:Calibri,'Segoe UI',Arial,sans-serif;}
+  .cgConf{background:#fff;border-radius:12px;width:100%;max-width:860px;box-shadow:0 12px 40px rgba(0,0,0,.25);overflow:hidden;}
+  .cgConf1{max-width:640px;}
+  .cgConfCab{background:var(--azul);border-bottom:4px solid #10B981;color:#fff;padding:14px 18px;font-size:19px;font-weight:bold;}
+  .cgConfCuerpo{padding:16px 18px;font-size:14px;line-height:1.5;color:var(--texto);}
+  .cgConfVer{font-size:15.5px;margin-bottom:12px;}
+  .cgConf .mal{color:var(--alerta);}
+  .cgConfAyuda{font-size:12.5px;color:var(--gris);margin-top:8px;}
+  .cgConfNota{background:#FEF3E2;border:1px solid #F5C77E;color:#7A4405;border-radius:10px;padding:8px 12px;margin-top:10px;font-size:13px;}
+  .cgConfPie{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:16px;}
+  .cgConfPie .impr{padding:9px 16px;font-size:14px;}
+  .cgConfPie .cgBtn{padding:10px 18px;font-size:14px;}
+  .cgCard.mov{border:2px solid #10B981;}
+  .cgEt small,.cgNum small{color:var(--gris);font-size:12px;}
+  .cgBarra{position:relative;height:18px;background:var(--fondo);border-radius:5px;overflow:hidden;}
+  .cgBarra i{position:absolute;top:0;bottom:0;}
+  .cgBarra b{position:absolute;top:0;bottom:0;width:2px;background:var(--alerta);}
+  .cgNum b{font-size:14px;}
+  .cgEst{white-space:nowrap;font-weight:bold;color:var(--texto);}
+  .cgEst i{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 6px;}
+  .cgFicha .mal{color:var(--alerta);}
+  .cgNav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;}
+  .cgNav b{flex:1;text-align:center;color:var(--azul);font-size:15px;}
+  .cgMsg{background:#FEF3E2;border:1px solid #F5C77E;color:#7A4405;border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:13px;}
+  .cgMsg.ok{background:#E3F4EC;border-color:var(--ok);color:var(--azul);}
+  .cgDer{background:var(--fondo);border-radius:12px;padding:12px;max-height:72vh;overflow:auto;}
+  .cgDer h4{margin:0 0 2px;color:var(--azul);font-size:15px;}
+  .cgDer .busca{width:100%;padding:8px 10px;border:1px solid var(--linea);border-radius:8px;font-family:inherit;font-size:13px;margin-top:8px;}
+  .cgCard{background:#fff;border:1px solid var(--linea);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:13px;}
+  .cgCardB{color:var(--gris);margin-top:3px;}
+  .cgCardF{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;}
+  .cgCardF input{padding:7px 9px;border:1px solid var(--linea);border-radius:8px;font-family:inherit;font-size:13px;}
+  .cgCardF input.mot{flex:1;min-width:170px;}
+  .cgBtn{background:var(--ok);color:#fff;border:none;border-radius:8px;padding:9px 14px;font-weight:bold;
+         font-size:13px;cursor:pointer;font-family:inherit;}
+  .cgBtn:disabled{opacity:.6;cursor:default;}
+  .cgFicha .impr{padding:8px 12px;font-size:13px;}
+  .cgTag{font-size:11px;color:#065F46;background:#D1FAE5;border-radius:6px;padding:2px 6px;white-space:nowrap;}
+  .cgTab td,.cgTab th{font-size:12.5px;}
+  .cgTab tr.form td{background:#F6FAF8;}
+  .cgTab button.impr{background:#fff;color:var(--azul);border:1px solid var(--linea);font-weight:bold;}
+  .cgTab button.impr:hover{background:#F6FAF8;}
+  /* capacidad por semana */
+  .cgCtrl{align-items:flex-start;}
+  .cgCapBox{border:1px solid var(--linea);border-radius:12px;padding:10px 12px;background:#fff;min-width:0;max-width:100%;}
+  .cgCapCab{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+  .cgCapCab b{color:var(--azul);font-size:14px;}
+  .cgCapCab span{font-size:12px;color:var(--gris);margin-left:auto;}
+  .cgVistaS button{padding:6px 12px;font-size:13px;}
+  .cgCapFila{display:grid;grid-template-columns:120px 1fr auto;gap:8px;align-items:center;padding:4px 6px;border-radius:8px;font-size:13px;}
+  .cgCapFila.usa{background:#E3F4EC;}
+  .cgCapFila label{font-weight:bold;color:var(--texto);}
+  .cgCapFila input{padding:7px 9px;border:1px solid var(--linea);border-radius:8px;font-family:inherit;font-size:14px;width:100%;}
+  .cgCapFila span{color:var(--gris);font-size:12px;}
+  .cgCapFila .cgBtn{padding:7px 12px;}
+  .cgCapNota{font-size:11.5px;color:var(--gris);margin-top:6px;}
+  /* pestanas de la lista y fecha comercial */
+  .cgTabs{display:flex;border:1px solid var(--linea);border-radius:10px;overflow:hidden;background:#fff;margin-bottom:8px;}
+  .cgTabs button{flex:1;border:none;background:#fff;padding:9px 8px;font-family:inherit;font-size:13.5px;cursor:pointer;color:var(--gris);}
+  .cgTabs button.on{background:var(--azul);color:#fff;font-weight:bold;}
+  .cgCard.ed{background:#FFFBEB;border:2px solid #F59E0B;}
+  .cgLbl{min-width:112px;}
+  .cgPend{color:#B45309;}
+  .cgSolo{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;}
+  .cgSolo:empty{display:none;}
+  .cgSolo .impr{padding:6px 10px;font-size:12.5px;}
+  .cgLey b{color:var(--azul);}
+  /* check y tuerca en cada tarjeta */
+  .cgCard{position:relative;}
+  .cgCardTop{padding-right:54px;}
+  .cgChk{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:10px;border:2px solid var(--ok);background:#fff;
+         color:var(--ok);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+  .cgChk:hover{background:#E3F4EC;}
+  .cgChk.on{background:var(--ok);color:#fff;}
+  .cgChk.on:hover{background:#0B5D45;}
+  .cgCard.ok{background:#EEF8F3;border:2px solid var(--ok);}
+  .cgCard.ok input[type=date]{background:#F3F4F6;color:var(--gris);cursor:not-allowed;}
+  .cgCkTxt{font-size:12px;color:var(--ok);font-weight:bold;margin-top:6px;}
+  .cgPie .cgCkTxt{margin-top:2px;}
+  .cgNv.ck{color:#0B5D45;}
+  .cgNv i.rayas{background:repeating-linear-gradient(135deg,#0F7A5A 0 2px,#6EE7B7 2px 4px);}
+  .cgTab tr.cgTotR td{font-weight:bold;background:var(--fondo);}
+  /* celular: la barra abajo, a todo el ancho (va al final para que mande) */
+  @media (max-width:600px){
+    .cgFila{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:row dense;gap:6px 10px;}
+    .cgFila .cgBarra{grid-column:1 / -1;}
+    .cgSemHead{flex-wrap:wrap;}
+  }
+  /* paso 8: el minutaje que trae el pegado */
+  .cgCtrl .campo select,.cgCapFila input,.cgDer input,.cgCardF input,.cgFicha tr.form input{background:#fff;color:var(--texto);}
+  .cgGrid.solo{grid-template-columns:minmax(0,1fr);}
+  .cgChk,.cgTabs button{min-height:44px;}
+  .cgDer select.busca{background:#fff;}
+  @media (max-width:600px){ .cgCtrl .campo{width:100%;min-width:0!important;} .cgCapBox{width:100%;} .cgDer{max-height:none;} .cgCardF input[type=date]{flex:1;} }
   .impr.porCortar.on{background:#0F7A5A;border-color:#0F7A5A;color:#fff;}
   .filaPE select,.filaPE input{width:100%;padding:12px;font-size:15px;background:#fff;
            border:1px solid var(--linea);border-radius:8px;outline:none;font-family:inherit;color:var(--texto);}
@@ -1206,6 +1335,7 @@ html[data-tema="oscuro"] #btnAtras{background:#112A25!important;color:#3CC495!im
             <div class="etf">Buscar</div>
             <input id="buscaPE" placeholder="Estilo, cliente, orden, color, tela..." autocomplete="off">
           </div>
+          <button class="impr" id="btnGrafico" onclick="verGraficoCarga()">&#128202; Carga de costura</button>
           <button class="impr porCortar" id="btnPorCortar" aria-pressed="false" onclick="togglePorCortar()"
                   title="Muestra solo lo que falta cortar: X CORTE, X MOLDE, X TELA y X TELA / MOLDE">&#9986; Por cortar</button>
         </div>
@@ -1643,6 +1773,17 @@ html[data-tema="oscuro"] #btnAtras{background:#112A25!important;color:#3CC495!im
       });
       return { ok:true, filas:out, tallas:TALLAS_SUGERIDAS.slice(), hora:_hora(), hoyIso:_iso(hoy),
                totalPrendas:totalPrendas, sinFecha:sinFecha, atrasadas:atrasadas };
+    });
+  }
+
+  /* carga de costura: lo que falta cortar y lo que esta en costura, con su fecha comercial y si ya esta confirmado */
+  function getCargaCostura(){
+    return getPorEntregar().then(function(r){
+      var c = _conf(), com = {}, EN = ['X CORTE', 'X MOLDE', 'X TELA', 'X TELA / MOLDE', 'X COSTURA'];
+      DATOS.filas.forEach(function(f){ var d = _fecha(f.fechaCom); if (d) com[_txt(f.orden)] = _fechaTexto(d); });
+      var out = r.filas.filter(function(f){ return EN.indexOf(_norm(f.status)) >= 0; });
+      out.forEach(function(f){ f.confirmada = Number(f.orden) < Number(DATOS.ordenDesde) || !!c[f.orden]; f.fechaCom = com[f.orden] || ''; });
+      return { ok:true, filas:out, hoyIso:r.hoyIso, des:!!WM.des, cap:DATOS.cap || null };
     });
   }
 
@@ -2263,7 +2404,10 @@ html[data-tema="oscuro"] #btnAtras{background:#112A25!important;color:#3CC495!im
     guardarIngreso:    function(p){ return escribir('wm_guardar_ingreso', p); },
     guardarDesarrollo: function(p){ return escribir('wm_guardar_desarrollo', p); },
     ponerEnEspera:     function(p){ return escribir('wm_espera', p); },
-    terminarEspera:    function(p){ return escribir('wm_fin_espera', p); }
+    terminarEspera:    function(p){ return escribir('wm_fin_espera', p); },
+    getCargaCostura:   getCargaCostura,
+    guardarCapacidad:  function(p){ return escribir('wm_capacidad', p); },
+    fechasVarias:      function(p){ return escribir('wm_fechas_varias', p); }
   };
 
   /* google.script.run de mentira: misma forma de uso, por debajo va a Supabase */
@@ -2788,6 +2932,808 @@ function pasaSem(f){ return PE.semana === 'TODAS' || claveSem(f) === PE.semana; 
 var ST_AMBOS = 'X TELA / MOLDE';
 var ST_QUE_INCLUYEN_AMBOS = ['X MOLDE'];
 function incluyeAmbos(st){ return ST_QUE_INCLUYEN_AMBOS.indexOf(norm(st)) >= 0; }
+
+/* ================== GRAFICO DE CARGA DE COSTURA (Desarrollo, paso 5) ==================
+   Minutos (minutaje x prendas) y prendas de lo que falta cortar y lo que esta en costura, por fecha de
+   despacho. La capacidad por semana la pone y la cambia solo Desarrollo (base: wm_capacidad). Los de
+   Desarrollo confirman y cambian fechas aqui (wm_fechas_varias); los demas solo miran. */
+var CG = { filas:[], semana:'TODAS', dia:'TODOS', vista:'semana', capMin:0, capPr:0, modo:'prendas', cap:{}, cli:'', prop:{}, pcom:{}, tab:'pend', ed:{}, confCom:null, form:null, filtro:'', msg:null, marca:'', nSem:0, check:{}, conf:null, confMin:0, confPr:0 };
+var CG_HOY = cgIso(new Date());
+var CG_CORTE = ['X CORTE', 'X MOLDE', 'X TELA', 'X TELA / MOLDE'];
+var CG_DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+var CG_DC = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+var CG_COL = { corte:'#4E6B78', costura:'#B45309', nuevo:'#10B981',
+               check:'repeating-linear-gradient(135deg,#0F7A5A 0 3px,#6EE7B7 3px 6px)' };
+var CG_ICO = {
+  check:'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  tuerca:'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>'
+};
+
+function cgD(iso){ var p = String(iso).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function cgIso(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function cgMas(iso, n){ var d = cgD(iso); d.setDate(d.getDate() + n); return cgIso(d); }
+function cgLunes(iso){ var d = cgD(iso); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return cgIso(d); }
+function cgDm(iso){ var p = String(iso).split('-'); return p[2] + '/' + p[1]; }
+function cgDiaN(iso){ return (cgD(iso).getDay() + 6) % 7; }            // 0 = lunes ... 6 = domingo
+function cgNomDia(iso){ return CG_DC[cgDiaN(iso)] + ' ' + cgDm(iso); }
+function cgSem(iso){ return semanaDe(cgD(iso)); }
+function cgFmt(v){ return Math.round(v).toLocaleString('es-PE'); }
+function cgBusca(o){ for(var i = 0; i < CG.filas.length; i++) if(CG.filas[i].orden === o) return CG.filas[i]; return null; }
+function cgMin(f){
+  var m = f.minutos;
+  if(!(Number(m) > 0)) return null;                          // 0 o vacio = sin minutaje
+  return Math.round(Number(m) * (Number(f.cant) || 0));   // minutos enteros: asi todas las sumas cuadran
+}
+function cgFecha(f){ return CG.prop[f.orden] || f.clave || ''; }      // la cambiada a prueba, o la del WIP
+// capacidad por semana: en minutaje o en cantidad de prendas, segun lo que se eligio
+function cgModoPr(){ return CG.modo !== 'min'; }
+function cgCapSem(){ return cgModoPr() ? CG.capPr : CG.capMin; }
+function cgUni(){ return cgModoPr() ? 'prendas' : 'min'; }
+function cgVal(t){ return cgModoPr() ? t.prendas : t.total; }               // lo que se compara con la capacidad
+function cgCapDia(iso){ var c = cgCapSem(); return (c && cgDiaN(iso) < 5) ? c / 5 : 0; }   // un dia = la quinta parte de la semana
+function cgLista(a){ return a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1] : (a[0] || ''); }
+
+// carga de las fechas que cumplen "pasa"
+function cgSuma(pasa){
+  var t = { corte:0, costura:0, nuevo:0, marc:0, prendas:0, pCorte:0, pCostura:0, pNuevo:0, pMarc:0, faltan:0, filas:[] };
+  CG.filas.forEach(function(f){
+    var k = cgFecha(f);
+    if(!k || !pasa(k)) return;
+    var cant = Number(f.cant) || 0, ck = !f.confirmada && !!CG.check[f.orden], corte = CG_CORTE.indexOf(norm(f.status)) >= 0;
+    t.filas.push(f);
+    t.prendas += cant;
+    if(ck) t.pMarc += cant; else if(!f.confirmada) t.pNuevo += cant; else if(corte) t.pCorte += cant; else t.pCostura += cant;
+    var m = cgMin(f);
+    if(m === null){ t.faltan++; return; }
+    if(ck) t.marc += m;
+    else if(!f.confirmada) t.nuevo += m;
+    else if(corte) t.corte += m;
+    else t.costura += m;
+  });
+  t.total = t.corte + t.costura + t.marc + t.nuevo;
+  return t;
+}
+function cgSemana(lunes){ var fin = cgMas(lunes, 6); return cgSuma(function(k){ return k >= lunes && k <= fin; }); }
+function cgDia(iso){ return cgSuma(function(k){ return k === iso; }); }
+function cgAtrasados(){ var h = cgLunes(CG_HOY); return cgSuma(function(k){ return k < h; }); }
+
+// el semaforo de la skill contra la capacidad que puso Desarrollo
+function cgEstado(v, cap){
+  if(!cap) return null;
+  if(v <= cap) return { c:'#0F7A5A', t:'dentro' };
+  return { c:(v <= cap * 1.2 ? '#F59E0B' : '#DC2626'), t:'se pasa' };
+}
+function cgEstTxt(e){ return e ? '<span class="cgEst"><i style="background:' + e.c + '"></i>' + e.t + '</span>' : ''; }
+
+function cgBarra(t, max, cap){
+  var v = cgModoPr() ? [t.pCorte, t.pCostura, t.pMarc, t.pNuevo] : [t.corte, t.costura, t.marc, t.nuevo];
+  var col = [CG_COL.corte, CG_COL.costura, CG_COL.check, CG_COL.nuevo], h = '<div class="cgBarra">', izq = 0;
+  for(var i = 0; i < 4; i++){
+    var w = max ? Math.min(100 - izq, v[i] / max * 100) : 0;
+    h += '<i style="left:' + izq + '%;width:' + w + '%;background:' + col[i] + '"></i>';
+    izq += w;
+  }
+  return h + '</div>';                                       // la barra llena es la capacidad (Jose, 29/11)
+}
+// el numero de la fila; si hay minutos por confirmar, van aparte en verde
+function cgNum(t, cap, extra){
+  var u = {};
+  t.filas.forEach(function(f){ u[f.lives] = true; });
+  var e = cgEstTxt(cgEstado(cgVal(t), cap)), pr = cgModoPr();
+  return '<div class="cgNum"><b>' + cgFmt(t.total) + ' min</b>' + (pr ? '' : ' ' + e)
+       + '<br><span class="cgPr">' + cgFmt(t.prendas) + ' prendas</span>' + (pr ? ' ' + e : '') + '<small> &middot; ' + Object.keys(u).length + ' estilo(s)'
+       + (t.faltan ? ' &middot; <span class="mal">' + t.faltan + ' sin minutaje</span>' : '')
+       + (extra || '') + '</small>'
+       + ((t.marc || t.pMarc) ? '<br><span class="cgNv ck"><i class="rayas"></i>' + cgFmt(t.marc) + ' min &middot; ' + cgFmt(t.pMarc) + ' prendas con check</span>' : '')
+       + ((t.nuevo || t.pNuevo) ? '<br><span class="cgNv"><i></i>' + cgFmt(t.nuevo) + ' min &middot; ' + cgFmt(t.pNuevo) + ' prendas por confirmar</span>' : '')
+       + '</div>';
+}
+function cgFila(et, sub, t, max, cap, accion, extra, clase){
+  return '<div class="cgFila' + (accion ? ' toca' : '') + (clase ? ' ' + clase : '') + '"'
+       + (accion ? ' onclick="' + accion + '"' : '') + '>'
+       + '<div class="cgEt"><b>' + et + '</b>' + (sub ? '<br><small>' + sub + '</small>' : '') + '</div>'
+       + cgBarra(t, max, cap) + cgNum(t, cap, extra) + '</div>';
+}
+// la semana (v = lunes) o los atrasados (v = 'ATR') donde cae la fecha que se esta mirando
+function cgEsMarca(v){
+  if(!CG.marca) return false;
+  return v === 'ATR' ? CG.marca < cgLunes(CG_HOY) : cgLunes(CG.marca) === v;
+}
+
+// semanas que se muestran: desde la de hoy hasta seis despues, o hasta la ultima con carga
+function cgSemanas(){
+  var hoyL = cgLunes(CG_HOY), fin = cgMas(hoyL, 42);
+  CG.filas.forEach(function(f){ var k = cgFecha(f); if(k && cgLunes(k) > fin) fin = cgLunes(k); });
+  if(fin > cgMas(hoyL, 364)) fin = cgMas(hoyL, 364);
+  var out = [];
+  for(var l = hoyL; l <= fin; l = cgMas(l, 7)) out.push(l);
+  return out;
+}
+// los dias de una semana que se dibujan: lunes a viernes siempre; sabado y domingo solo si tienen estilos
+function cgDiasDe(l){
+  var out = [];
+  for(var k = 0; k < 7; k++){
+    var iso = cgMas(l, k), t = cgDia(iso);
+    if(k < 5 || t.filas.length) out.push({ iso:iso, t:t, k:k });
+  }
+  return out;
+}
+
+/* ---------- abrir ---------- */
+function verGraficoCarga(){
+  CG.semana = 'TODAS'; CG.dia = 'TODOS'; CG.form = null; CG.msg = null; CG.marca = '';
+  abrirModal('<div class="fondo"><div class="ficha cgFicha">'
+    + '<div class="fcab"><div class="fci"><div class="fl">Gr&aacute;fico de carga de costura</div>'
+    + '<div class="fd" id="cgSub">Cargando...</div></div>'
+    + '<button class="cerrar" onclick="cgCerrar()">&#10005;</button></div>'
+    + '<div class="fcuerpo" id="cgCuerpo"><div class="aviso">Cargando la carga de costura...</div></div></div></div>');
+  cgCargar();
+}
+/* lo que esta a medias (fechas cambiadas, checks, cambios): se pregunta antes de perderlo */
+function cgPendiente(){ return !!document.getElementById('cgCuerpo') && [CG.prop, CG.pcom, CG.check, CG.ed].some(function(x){ return Object.keys(x).length > 0; }); }
+function cgCerrar(){
+  if(cgPendiente() && !confirm('Hay fechas sin guardar. ¿Salir sin guardar?')) return;
+  CG.prop = {}; CG.pcom = {}; CG.check = {}; CG.ed = {}; CG.filtro = ''; CG.cli = '';
+  cgCerrarConf(); cerrarFicha();
+}
+window.addEventListener('beforeunload', function(e){ if(cgPendiente()){ e.preventDefault(); e.returnValue = ''; } });
+(function(){ var antes = window.lsTrabajoPendiente;
+  window.lsTrabajoPendiente = function(){ return cgPendiente() || (typeof antes === 'function' && antes()); }; })();
+function cgCargar(){
+  google.script.run
+    .withSuccessHandler(function(r){
+      var c = document.getElementById('cgCuerpo');
+      if(!c) return;
+      if(!r || !r.ok){ c.innerHTML = '<div class="aviso">' + esc(r && r.msg) + '</div>'; return; }
+      CG.filas = r.filas;
+      CG_HOY = r.hoyIso || cgIso(new Date()); CG.des = !!r.des;
+      cgPonerCap(r.cap);
+      Object.keys(CG.ed).forEach(function(o){ var f = cgBusca(o); if(!f || !f.confirmada || !f.comercial) delete CG.ed[o]; });
+      Object.keys(CG.pcom).forEach(function(o){ var f = cgBusca(o); if(!f || f.confirmada) delete CG.pcom[o]; });
+      Object.keys(CG.prop).forEach(function(o){ var f = cgBusca(o); if(!f || (f.confirmada && !CG.ed[o])) delete CG.prop[o]; });
+      Object.keys(CG.check).forEach(function(o){ var f = cgBusca(o); if(!f || f.confirmada) delete CG.check[o]; });
+      cgPintar();
+    })
+    .withFailureHandler(function(e){
+      var c = document.getElementById('cgCuerpo');
+      if(c) c.innerHTML = '<div class="aviso">Se cortó la conexión: ' + esc(e.message) + ' <button class="impr" onclick="cgCargar()">Reintentar</button>' + '</div>';
+    })
+    .getCargaCostura();
+}
+
+/* ---------- pintar ---------- */
+function cgPendientes(){ return CG.filas.filter(function(f){ return !f.confirmada; }); }
+// los que se ven en la lista (con la busqueda), del requerimiento mas antiguo al mas nuevo
+function cgVisibles(){
+  var t = norm(CG.filtro), com = CG.tab === 'com';
+  return (com ? cgConCom() : cgPendientes()).filter(function(f){
+    return (!t || norm([f.lives, f.estcli].join(' ')).indexOf(t) >= 0) && (!CG.cli || f.cliente === CG.cli);
+  }).sort(com ? cgOrdenCom : cgOrdenReq);
+}
+function cgConCom(){ return CG.filas.filter(function(f){ return f.confirmada && f.comercial; }); }
+// primero los que tienen la fecha comercial pendiente (por despacho), luego por fecha comercial
+function cgOrdenCom(a, b){
+  var pa = a.fechaCom ? 1 : 0, pb = b.fechaCom ? 1 : 0;
+  if(pa !== pb) return pa - pb;
+  var x = (pa ? aISO(a.fechaCom) : a.clave) || '9999-99-99', y = (pb ? aISO(b.fechaCom) : b.clave) || '9999-99-99';
+  if(x !== y) return x < y ? -1 : 1;
+  return Number(a.orden) - Number(b.orden);
+}
+function cgOrdenReq(a, b){
+  var x = aISO(a.freq) || '9999-99-99', y = aISO(b.freq) || '9999-99-99';
+  if(x !== y) return x < y ? -1 : 1;
+  return Number(a.orden) - Number(b.orden);
+}
+
+function cgPintar(){
+  var c = document.getElementById('cgCuerpo');
+  if(!c) return;
+  var der = document.querySelector('.cgDer'), arriba = der ? der.scrollTop : 0;   // que la lista no salte
+  var sems = cgSemanas(), hoyL = cgLunes(CG_HOY);
+  var pend = cgPendientes();
+  var hayAtr = cgAtrasados().filas.length > 0;
+  CG.nSem = sems.length;
+  document.getElementById('cgSub').innerHTML = 'Lo que falta cortar y lo que está en costura &middot; ' + pend.length + ' por confirmar' + cgSinFecha();
+
+  // controles: semana, ver por semana o por dia, dia y capacidad
+  var unaSem = CG.semana !== 'TODAS' && CG.semana !== 'ATR';
+  var opS = '<option value="TODAS">Todas las semanas</option>'
+          + (hayAtr ? '<option value="ATR"' + (CG.semana === 'ATR' ? ' selected' : '') + '>Atrasados (antes del ' + cgDm(hoyL) + ')</option>' : '');
+  sems.forEach(function(l){
+    opS += '<option value="' + l + '"' + (CG.semana === l ? ' selected' : '') + '>Semana ' + cgSem(l) + ' &middot; '
+         + cgDm(l) + ' al ' + cgDm(cgMas(l, 6)) + '</option>';
+  });
+  var opD = '<option value="TODOS">Todos los días</option>';
+  if(unaSem) cgDiasDe(CG.semana).forEach(function(x){
+    opD += '<option value="' + x.iso + '"' + (CG.dia === x.iso ? ' selected' : '') + '>' + CG_DIAS[x.k] + ' ' + cgDm(x.iso) + '</option>';
+  });
+
+  var h = '<div class="cgCtrl">'
+    +   '<div class="campo" style="min-width:250px"><label>Semana</label><select onchange="cgVerSemana(this.value)">' + opS + '</select></div>'
+    +   (CG.semana === 'TODAS'
+          ? '<div class="campo"><label>Ver</label><div class="cgVista">'
+            + '<button class="' + (CG.vista === 'semana' ? 'on' : '') + '" onclick="cgVerVista(\'semana\')">Por semana</button>'
+            + '<button class="' + (CG.vista === 'dia' ? 'on' : '') + '" onclick="cgVerVista(\'dia\')">Por día</button></div></div>'
+          : '')
+    +   (unaSem ? '<div class="campo" style="min-width:180px"><label>Día</label><select onchange="cgVerDia(this.value)">' + opD + '</select></div>' : '')
+    +   '<div style="flex:1"></div>'
+    +   cgCapBox()
+    + '</div>'
+    + '<div class="cgLey"><span><i style="background:' + CG_COL.corte + '"></i>Por cortar</span>'
+    +   '<span><i style="background:' + CG_COL.costura + '"></i>En costura</span>'
+    +   '<span><i style="background:' + CG_COL.check + '"></i>Con check (se va a confirmar)</span>'
+    +   '<span><i style="background:' + CG_COL.nuevo + '"></i>Por confirmar</span>'
+    +   (cgCapSem() ? '<span><b>Barra llena = capacidad de la semana (' + cgFmt(cgCapSem()) + ' ' + cgUni() + ')</b></span>' : '') + '</div>'
+    + '<div id="cgMsg">' + cgMsgHtml() + '</div>'
+    + '<div class="cgGrid' + (CG.des ? '' : ' solo') + '"><div class="cgIzq" id="cgIzq">' + cgPintarIzq(sems) + '</div>'
+    + (CG.des ? '<div class="cgDer">' + cgPintarPendientes(pend) + '</div>' : '') + '</div>';
+  c.innerHTML = h;
+  var der2 = document.querySelector('.cgDer');
+  if(der2) der2.scrollTop = arriba;
+}
+function cgSinFecha(){ var n = CG.filas.filter(function(f){ return !cgFecha(f); }).length; return n ? ' &middot; ' + n + ' sin fecha de despacho (no salen en el gráfico)' : ''; }
+function cgMsgHtml(){ return CG.msg ? '<div class="cgMsg' + (CG.msg.ok ? ' ok' : '') + '">' + CG.msg.html + '</div>' : ''; }
+
+// solo el grafico, el veredicto y el pie de la lista: las tarjetas no se tocan (no se pierde lo que se escribe)
+function cgRefrescarIzq(){
+  var sems = cgSemanas();
+  if(sems.length !== CG.nSem){ cgPintar(); return; }
+  var i = document.getElementById('cgIzq'); if(i) i.innerHTML = cgPintarIzq(sems);
+  var m = document.getElementById('cgMsg'); if(m) m.innerHTML = cgMsgHtml();
+  var p = document.getElementById('cgPie'); if(p) p.outerHTML = cgPie(cgVisibles());
+}
+
+function cgPintarIzq(sems){
+  var h = '', hoyL = cgLunes(CG_HOY);
+  if(CG.semana === 'TODAS' && CG.vista === 'dia') return cgTodasPorDia(sems);
+  if(CG.semana === 'TODAS'){
+    var max = 1, filas = [], ta = cgAtrasados();
+    if(ta.filas.length) filas.push({ et:'Atrasados', sub:'antes del ' + cgDm(hoyL), t:ta, v:'ATR', cap:0 });
+    sems.forEach(function(l){ filas.push({ et:'Semana ' + cgSem(l), sub:cgDm(l) + ' al ' + cgDm(cgMas(l, 6)), t:cgSemana(l), v:l, cap:cgCapSem() }); });
+    filas.forEach(function(x){ max = Math.max(max, cgVal(x.t)); });
+    if(cgCapSem()) max = cgCapSem();             // la barra llena es la capacidad de la semana
+    filas.forEach(function(x){
+      h += cgFila(x.et, x.sub, x.t, max, x.cap, "cgVerSemana('" + x.v + "')", '', cgEsMarca(x.v) ? 'cgResalta' : '');
+    });
+    return h;
+  }
+  if(CG.semana === 'ATR'){
+    var tA = cgAtrasados();
+    return '<div class="cgNav"><b>Atrasados</b><button class="impr" onclick="cgVerSemana(\'TODAS\')">Todas las semanas</button></div>'
+         + cgFila('Atrasados', 'antes del ' + cgDm(hoyL), tA, cgCapSem() || Math.max(1, cgVal(tA)), 0, '', '', 'cgTot') + cgTabla(tA.filas);
+  }
+  var l = CG.semana, tS = cgSemana(l);
+  h += cgNavSemana(l);
+  if(CG.dia !== 'TODOS'){
+    var tD = cgDia(CG.dia);
+    return h + cgFila(CG_DIAS[cgDiaN(CG.dia)] + ' ' + cgDm(CG.dia), '', tD, (cgCapSem() / 5) || Math.max(cgVal(tD), 1), cgCapDia(CG.dia), '', '', 'cgTot')
+             + (tD.filas.length ? cgTabla(tD.filas) : '<div class="vacio">No hay estilos por cortar ni en costura con despacho ese día.</div>');
+  }
+  h += cgFila('Total semana', '', tS, cgCapSem() || Math.max(cgVal(tS), 1), cgCapSem(), '', '', 'cgTot');
+  var dias = cgDiasDe(l), maxD = 1;
+  dias.forEach(function(x){ maxD = Math.max(maxD, cgVal(x.t)); });
+  if(cgCapSem()) maxD = cgCapSem() / 5;
+  dias.forEach(function(x){ h += cgFilaDia(x, maxD); });
+  return h;
+}
+
+function cgFilaDia(x, max){
+  return cgFila(CG_DIAS[x.k] + ' ' + cgDm(x.iso), x.k >= 5 ? 'fin de semana' : '', x.t, Math.max(max, 1),
+                cgCapDia(x.iso), "cgAbrirDia('" + x.iso + "')", '', x.iso === CG.marca ? 'cgResalta' : '');
+}
+
+// todas las semanas, dia por dia: para ver que dia es mas viable
+function cgTodasPorDia(sems){
+  var h = '', maxD = 1, ta = cgAtrasados(), porSem = [];
+  sems.forEach(function(l){ var d = cgDiasDe(l); d.forEach(function(x){ maxD = Math.max(maxD, cgVal(x.t)); }); porSem.push({ l:l, dias:d }); });
+  if(cgCapSem()) maxD = cgCapSem() / 5;
+  if(ta.filas.length){
+    h += cgFila('Atrasados', 'antes del ' + cgDm(cgLunes(CG_HOY)), ta, cgCapSem() || Math.max(maxD, cgVal(ta), 1), 0, "cgVerSemana('ATR')", '',
+                cgEsMarca('ATR') ? 'cgResalta' : '');
+  }
+  porSem.forEach(function(s){
+    var t = cgSemana(s.l);
+    h += '<div class="cgSemHead' + (cgEsMarca(s.l) ? ' cgResalta' : '') + '" onclick="cgVerSemana(\'' + s.l + '\')"><span><b>Semana ' + cgSem(s.l) + '</b> &middot; '
+       + cgDm(s.l) + ' al ' + cgDm(cgMas(s.l, 6)) + '</span><span><b>' + cgFmt(t.total) + ' min</b> &middot; <b>' + cgFmt(t.prendas) + ' prendas</b> '
+       + cgEstTxt(cgEstado(cgVal(t), cgCapSem())) + '</span></div>';
+    s.dias.forEach(function(x){ h += cgFilaDia(x, maxD); });
+  });
+  return h;
+}
+
+function cgNavSemana(l){
+  var a = cgMas(l, -7), s = cgMas(l, 7);
+  return '<div class="cgNav"><button class="impr" onclick="cgVerSemana(\'' + a + '\')">&#8249; Semana ' + cgSem(a) + '</button>'
+       + '<b>Semana ' + cgSem(l) + ' &middot; ' + cgDm(l) + ' al ' + cgDm(cgMas(l, 6)) + '</b>'
+       + '<button class="impr" onclick="cgVerSemana(\'' + s + '\')">Semana ' + cgSem(s) + ' &#8250;</button>'
+       + '<button class="impr" onclick="cgVerSemana(\'TODAS\')">Todas las semanas</button></div>';
+}
+
+// los estilos de un dia (o de los atrasados); los confirmados se mueven con motivo
+function cgTabla(lista){
+  lista = lista.slice().sort(function(a, b){
+    var x = cgFecha(a), y = cgFecha(b);
+    if(x !== y) return x < y ? -1 : 1;
+    return a.lives < b.lives ? -1 : (a.lives > b.lives ? 1 : 0);
+  });
+  var h = '<div class="scroll"><table class="fnew cgTab"><tr><th>ESTILO</th><th>CLIENTE</th><th>STATUS</th>'
+        + '<th>PRENDAS</th><th>MINUTOS</th><th>COMERCIAL</th><th></th></tr>';
+  lista.forEach(function(f){
+    var m = cgMin(f), o = f.orden;
+    h += '<tr><td><b>' + esc(f.lives) + '</b><br><span style="font-size:11px;color:#5f6368">' + esc(f.combo) + ' &middot; ' + esc(f.fase) + '</span></td>'
+       + '<td>' + esc(f.cliente) + '</td><td>' + esc(f.status) + '</td><td>' + esc(f.cant) + '</td>'
+       + '<td>' + (m === null ? '<span class="mal">falta minutaje</span>' : '<b>' + cgFmt(m) + '</b><br><span style="font-size:11px;color:#5f6368">' + esc(f.minutos) + ' c/u</span>') + '</td>'
+       + '<td>' + (f.fechaCom ? esc(f.fechaCom) : '&mdash;') + '</td>'
+       + '<td>' + (f.confirmada
+            ? !CG.des ? '' : '<button class="impr cgMover" onclick="cgAbrirMover(\'' + o + '\')">Mover</button>'
+            : '<span class="cgTag">por confirmar</span>') + '</td></tr>';
+    if(CG.form === o){
+      h += '<tr class="form"><td colspan="7"><div class="cgCardF" style="margin:0">'
+         + '<span>Nueva fecha de despacho</span><input type="date" id="cgmf_' + o + '" value="' + esc(f.clave) + '">'
+         + '<input class="mot" id="cgmm_' + o + '" placeholder="Motivo del cambio (obligatorio)">'
+         + '<button class="cgBtn" onclick="cgGuardarMover(this,\'' + o + '\')">Guardar</button>'
+         + '<button class="impr" onclick="cgAbrirMover(null)">Cancelar</button></div></td></tr>';
+    }
+  });
+  return h + '</table></div>';
+}
+
+/* ---------- la lista de la derecha: Por confirmar y Fecha comercial ---------- */
+function cgPintarPendientes(pend){
+  var com = cgConCom(), tabA = CG.tab !== 'com', lista = cgVisibles(), total = tabA ? pend.length : com.length;
+  var sinCom = com.filter(function(f){ return !f.fechaCom; }).length;
+  var h = '<nav class="cgTabs"><button data-t="pend" class="' + (tabA ? 'on' : '') + '" onclick="cgVerTab(\'pend\')">Por confirmar (' + pend.length + ')</button>'
+        + '<button data-t="com" class="' + (tabA ? '' : 'on') + '" onclick="cgVerTab(\'com\')">Fecha comercial (' + com.length + ')</button></nav><div class="cgPane_' + (tabA ? 'pend' : 'com') + '">'
+        + cgSelCli(tabA ? pend : com) + '<input class="busca" placeholder="Buscar estilo…" value="' + esc(CG.filtro) + '" '
+        + 'oninput="CG.filtro=this.value;cgRefrescarPendientes()">'
+        + '<div id="cgPend">';
+  if(!lista.length) h += '<div class="vacio">' + (total ? 'Ninguno coincide con la búsqueda.'
+                        : (tabA ? 'No hay requerimientos por confirmar.' : 'Todavía no hay requerimientos de Comercial confirmados en el gráfico.')) + '</div>';
+  lista.forEach(function(f){ h += tabA ? cgCard(f) : cgCardCom(f); });
+  return h + '</div>' + cgPie(lista) + '</div>';
+}
+function cgSelCli(l){
+  var u = {}; l.forEach(function(f){ if(f.cliente) u[f.cliente] = true; });
+  if(CG.cli) u[CG.cli] = true;
+  return '<select class="busca" aria-label="Cliente" onchange="CG.cli=this.value;cgRefrescarPendientes()"><option value="">Todos los clientes</option>'
+    + Object.keys(u).sort().map(function(c){ return '<option' + (c === CG.cli ? ' selected' : '') + ' value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('') + '</select>';
+}
+function cgRefrescarPendientes(){
+  var cont = document.querySelector('.cgDer');
+  if(!cont) return;
+  var foco = document.activeElement && document.activeElement.matches('input.busca');
+  cont.innerHTML = cgPintarPendientes(cgPendientes());
+  if(foco){ var b = cont.querySelector('input.busca'); b.focus(); b.setSelectionRange(b.value.length, b.value.length); }
+}
+
+// lo comun de las tarjetas
+function cgCabCard(f){
+  var m = cgMin(f);
+  return '<div class="cgCardTop">'
+    +   '<div class="cgCardR">Requerimiento: <b>' + (f.freq ? esc(f.freq) : 'sin fecha') + '</b></div>'
+    +   '<div><b>' + esc(f.lives) + '</b> <span class="chip st">' + esc(f.status) + '</span></div>'
+    +   '<div class="cgCardB">' + esc(f.cliente) + ' &middot; ' + esc(f.fase) + ' &middot; ' + esc(f.combo) + '</div>'
+    + '</div>'
+    + '<div class="cgCardB">' + esc(f.cant) + ' prenda(s) &times; '
+    + (m === null ? '<span class="mal">sin minutaje: no suma al gráfico</span>' : esc(f.minutos) + ' min = <b style="color:var(--texto)">' + cgFmt(m) + ' min</b>') + '</div>'
+    + (f.espera ? '<div class="cgCardB mal">En espera de ' + esc(textoEspera(f.espera)) + ' del cliente</div>' : '');
+}
+// por confirmar: despacho y fecha comercial, con su check
+function cgCard(f){
+  var o = f.orden, k = cgFecha(f), ck = !!CG.check[o], c = CG.pcom[o] || '', dis = ck ? ' disabled' : '';
+  return '<div class="cgCard' + ((CG.prop[o] || c) ? ' mov' : '') + (ck ? ' ok' : '') + '" id="cgc_' + o + '" onclick="cgMarcar(\'' + o + '\')">'
+    + '<button class="cgChk' + (ck ? ' on' : '') + '" title="' + (ck ? 'Tiene check. Tócala para cambiar las fechas' : 'Check: las fechas quedan fijas y se suman a lo que vas a confirmar') + '" '
+    +   'onclick="event.stopPropagation();cgCheck(\'' + o + '\')">' + (ck ? CG_ICO.tuerca : CG_ICO.check) + '</button>'
+    + cgCabCard(f)
+    + '<div class="cgCardF"><span class="cgLbl">Despacho</span><input type="date" id="cgd_' + o + '" value="' + esc(k) + '"' + dis
+    +   ' onchange="cgProponer(\'' + o + '\',this)"></div>'
+    + (!f.comercial ? '<div class="cgCardB">Requerimiento de Desarrollo: no lleva fecha comercial</div>'
+      : f.fechaCom ? '<div class="cgCardB">Fecha comercial ya dada: <b>' + esc(f.fechaCom) + '</b></div>'
+      : f.espera ? '<div class="cgCardB">Fecha comercial: pendiente, sigue en espera</div>'
+        : '<div class="cgCardF"><span class="cgLbl">Fecha comercial</span><input type="date" id="cgf_' + o + '" value="' + esc(c) + '"' + dis
+          + ' onchange="cgProponerFC(\'' + o + '\',this)"><span class="cgGris" id="cgfp_' + o + '">' + (c ? '' : 'pendiente') + '</span></div>')
+    + (ck ? '<div class="cgCkTxt">&#10003; Con check: ' + cgCkTxt(f) + '. Toca la tuerca para cambiar.</div>' : '')
+    + '</div>';
+}
+function cgCkTxt(f){
+  var k = cgFecha(f), c = CG.pcom[f.orden];
+  if(!f.comercial || f.fechaCom) return 'se confirma el despacho del ' + cgDm(k);
+  return c ? 'despacho ' + cgDm(k) + ' y fecha comercial ' + cgDm(c) : 'solo despacho (' + cgDm(k) + '); la fecha comercial queda pendiente';
+}
+
+// fecha comercial: fija (tuerca), cambiando (despacho, fecha comercial y motivo; check) o cambio con check (tuerca)
+function cgCardCom(f){
+  var o = f.orden, ed = CG.ed[o], est = !ed ? 'fija' : (ed.ck ? 'ck' : 'edit');
+  return '<div class="cgCard' + (est === 'edit' ? ' ed' : (est === 'ck' ? ' ok' : '')) + '" id="cgc_' + o + '" onclick="cgMarcar(\'' + o + '\')">'
+    + '<button class="cgChk' + (est === 'edit' ? '' : ' on') + '" title="' + (est === 'edit' ? 'Listo: el cambio queda con check para guardar'
+                                                                        : (f.fechaCom ? 'Cambiar las fechas' : 'Darle su fecha comercial')) + '" '
+    +   'onclick="event.stopPropagation();cgCheckCom(\'' + o + '\')">' + (est === 'edit' ? CG_ICO.check : CG_ICO.tuerca) + '</button>'
+    + cgCabCard(f)
+    + (est === 'fija' ? '<div class="cgCardB">Despacho: <b style="color:var(--texto)">' + (f.clave ? aDMA(f.clave) : 'sin fecha') + '</b> &middot; Fecha comercial: '
+                        + (f.fechaCom ? '<b style="color:var(--texto)">' + esc(f.fechaCom) + '</b>' : '<b class="cgPend">pendiente</b>') + '</div>' : '')
+    + (est === 'edit'
+        ? '<div class="cgCardF"><span class="cgLbl">Despacho</span><input type="date" id="cgde_' + o + '" value="' + esc(ed.desp) + '" onchange="cgProponerB(\'' + o + '\',this)"></div>'
+          + '<div class="cgCardF"><span class="cgLbl">Fecha comercial</span><input type="date" id="cgce_' + o + '" value="' + esc(ed.com) + '" onchange="cgProponerFCB(\'' + o + '\',this)"></div>'
+          + '<div class="cgCardF"><input class="mot" id="cgmc_' + o + '" placeholder="' + (f.fechaCom ? 'Motivo del cambio (obligatorio): Comercial lo verá' : 'Motivo (si solo cambias el despacho)')
+          +   '" value="' + esc(ed.motivo) + '" oninput="cgMotivo(\'' + o + '\',this.value)"></div>'
+          + '<div class="cgCardB" id="cgca_' + o + '">' + cgCambioTxt(f) + '</div>'
+        : '')
+    + (est === 'ck' ? '<div class="cgCkTxt">&#10003; Cambio con check: ' + cgCambioTxt(f) + (ed.motivo ? '. Motivo: ' + esc(ed.motivo) : '') + '</div>' : '')
+    + '</div>';
+}
+function cgCambioTxt(f){
+  var ed = CG.ed[f.orden], p = [];
+  if(!ed) return '';
+  var dA = f.clave || '', cA = aISO(f.fechaCom) || '';
+  if(ed.desp !== dA) p.push('despacho ' + (dA ? cgDm(dA) : 'sin fecha') + ' &rarr; <b>' + cgDm(ed.desp) + '</b>');
+  if(ed.com !== cA) p.push('fecha comercial ' + (cA ? cgDm(cA) : 'pendiente') + ' &rarr; <b>' + (ed.com ? cgDm(ed.com) : 'pendiente') + '</b>');
+  return p.length ? p.join(' &middot; ') : 'sin cambios todavía';
+}
+
+// los que tienen check (se confirman con "Confirmar todo") y los cambios con check (se guardan con "Guardar cambios")
+function cgMarcados(){ return cgPendientes().filter(function(f){ return !!CG.check[f.orden]; }); }
+function cgCambiosCom(){ return cgConCom().filter(function(f){ return CG.ed[f.orden] && CG.ed[f.orden].ck; }); }
+// el pie de la lista, siempre a la vista
+function cgPie(lista){
+  var busca = !!norm(CG.filtro) || !!CG.cli;
+  if(CG.tab === 'com'){
+    var com = cgConCom(), cam = cgCambiosCom();
+    if(!com.length) return '<div id="cgPie"></div>';
+    var pen = com.filter(function(f){ return !f.fechaCom; }).length;
+    return '<div class="cgPie" id="cgPie"><div><b>' + lista.length + '</b> ' + (busca ? 'de ' + com.length + ' en la búsqueda' : 'confirmados')
+         + ' &middot; ' + pen + ' con fecha comercial pendiente'
+         + '<div class="cgCkTxt">' + (cam.length ? '&#10003; ' + cam.length + ' cambio(s) con check' : 'Ningún cambio con check') + '</div></div>'
+         + '<button class="cgBtn"' + (cam.length ? '' : ' disabled') + ' onclick="cgGuardarCambiosCom()">Guardar cambios' + (cam.length ? ' (' + cam.length + ')' : '') + '</button></div>';
+  }
+  var pend = cgPendientes();
+  if(!pend.length) return '<div id="cgPie"></div>';
+  var min = 0, faltan = 0, prendas = 0, ck = cgMarcados(), ckMin = 0, ckPr = 0;
+  lista.forEach(function(f){ var m = cgMin(f); prendas += Number(f.cant) || 0; if(m === null) faltan++; else min += m; });
+  ck.forEach(function(f){ var m = cgMin(f); ckPr += Number(f.cant) || 0; if(m !== null) ckMin += m; });
+  return '<div class="cgPie" id="cgPie"><div><b>' + lista.length + '</b> ' + (busca ? 'de ' + pend.length + ' en la búsqueda' : 'por confirmar')
+       + ' &middot; ' + cgFmt(min) + ' min &middot; ' + cgFmt(prendas) + ' prendas' + (faltan ? ' <small>(' + faltan + ' sin minutaje)</small>' : '')
+       + '<div class="cgCkTxt">' + (ck.length ? '&#10003; ' + ck.length + ' con check &middot; ' + cgFmt(ckMin) + ' min &middot; ' + cgFmt(ckPr) + ' prendas'
+                                              : 'Ninguno con check todavía') + '</div></div>'
+       + '<button class="cgBtn"' + (ck.length ? '' : ' disabled') + ' onclick="cgConfirmarTodo()">Confirmar todo' + (ck.length ? ' (' + ck.length + ')' : '') + '</button></div>';
+}
+
+/* ---------- acciones ---------- */
+function cgVerSemana(v){ CG.semana = v; CG.dia = 'TODOS'; CG.form = null; cgPintar(); }
+function cgVerDia(v){ CG.dia = v; CG.form = null; cgPintar(); }
+function cgVerVista(v){ CG.vista = v; CG.semana = 'TODAS'; CG.dia = 'TODOS'; cgPintar(); }
+function cgAbrirDia(iso){ CG.semana = cgLunes(iso); CG.dia = iso; CG.form = null; cgPintar(); }
+// capacidad por semana: la pone y la cambia solo Desarrollo. Con cual se compara es solo una vista.
+function cgCapBox(){
+  var pr = cgModoPr(), x = CG.cap[pr ? 'prendas' : 'min'] || {}, v = cgCapSem();
+  return '<div class="cgCapBox"><div class="cgCapCab"><b>Capacidad por semana</b><span>Comparar con:</span>'
+       + '<div class="cgVista cgVistaS"><button class="' + (pr ? '' : 'on') + '" onclick="cgUsarCap(\'min\')">Minutaje</button>'
+       + '<button class="' + (pr ? 'on' : '') + '" onclick="cgUsarCap(\'prendas\')">Cantidad</button></div></div>'
+       + (CG.des
+          ? '<div class="cgCapFila"><input id="cgCapV" type="number" min="1" step="1" inputmode="numeric" aria-label="Capacidad por semana" value="' + (v || '') + '" placeholder="sin capacidad">'
+            + '<span>' + cgUni() + ' por semana</span><button class="cgBtn" id="cgCapBtn" onclick="cgGuardarCap(this)">Guardar</button></div>'
+          : '<div class="cgCapFila"><b>' + (v ? cgFmt(v) : 'Sin capacidad') + '</b><span>' + (v ? cgUni() + ' por semana' : '') + '</span></div>')
+       + '<div class="cgCapNota">La pone Desarrollo' + (x.por ? ' &middot; última vez: ' + esc(x.por) + ', ' + esc(x.cuando) : '') + '</div></div>';
+}
+function cgPonerCap(c){
+  CG.cap = c || {};
+  CG.capMin = Number((CG.cap.min || {}).v) || 0; CG.capPr = Number((CG.cap.prendas || {}).v) || 0;
+}
+function cgGuardarCap(btn){
+  if(!usuario){ cambiarNombre(); if(!usuario) return; }
+  var tipo = cgModoPr() ? 'prendas' : 'min', inp = document.getElementById('cgCapV'), v = Math.round(Number(inp.value)), antes = cgCapSem();
+  if(!(v > 0)){ alert('Escribe la capacidad por semana en ' + (tipo === 'min' ? 'minutos' : 'prendas') + '.'); inp.focus(); return; }
+  if(v === antes) return;
+  if(!confirm('Vas a cambiar la capacidad por semana de ' + (antes ? cgFmt(antes) : 'sin capacidad') + ' a ' + cgFmt(v) + (tipo === 'min' ? ' minutos' : ' prendas')
+              + '.\n\nVale para todos y queda registrado quién la cambió y cuándo. ¿Estás seguro?')){ inp.value = antes || ''; return; }
+  var p = { tipo:tipo, valor:v, antes:antes || 0 };
+  p.token = tokenPara(btn, p);
+  btn.disabled = true; btn.textContent = 'Guardando...';
+  var w = conEspera(btn, 'Guardar', function(r){
+      btn.disabled = false; btn.textContent = 'Guardar';
+      if(!r || !r.ok){ alert(r && r.msg); cgCargar(); return; }
+      cgPonerCap(r.cap);
+      CG.msg = { ok:true, html:'Capacidad por semana: <b>' + cgFmt(v) + (tipo === 'min' ? ' min' : ' prendas') + '</b>.' };
+      cgPintar();
+    }, function(e){ btn.disabled = false; btn.textContent = 'Guardar'; alert('Se cortó la conexión: ' + e.message); });
+  google.script.run.withSuccessHandler(w.ok).withFailureHandler(w.mal).guardarCapacidad(p);
+}
+function cgUsarCap(modo){ CG.modo = modo; CG.msg = null; cgPintar(); }
+// tocar una tarjeta resalta la semana donde cae
+function cgMarcar(o){
+  var f = cgBusca(o), k = f ? cgFecha(f) : '';
+  if(!k || k === CG.marca) return;
+  CG.marca = k;
+  cgRefrescarIzq();
+}
+// por confirmar: cambiar el despacho (a prueba); nunca despues de la fecha comercial
+function cgProponer(o, inp){
+  var f = cgBusca(o);
+  if(!f) return;
+  var iso = inp.value, c = CG.pcom[o] || aISO(f.fechaCom);
+  if(!iso){ iso = c || f.clave || ''; inp.value = iso; }
+  if(c && iso > c){ alert('El despacho no puede ser después de la fecha comercial (' + aDMA(c) + ').'); iso = c; inp.value = iso; }
+  if(!iso || iso === f.clave) delete CG.prop[o]; else CG.prop[o] = iso;
+  CG.marca = iso; CG.msg = null;
+  var card = document.getElementById('cgc_' + o);
+  if(card) card.classList.toggle('mov', !!(CG.prop[o] || CG.pcom[o]));
+  cgVerFecha(iso);
+}
+// por confirmar: la fecha comercial; el despacho la sigue (despues se puede adelantar)
+function cgProponerFC(o, inp){
+  var f = cgBusca(o);
+  if(!f) return;
+  var c = inp.value || '';
+  if(c){
+    CG.pcom[o] = c;
+    if(c === f.clave) delete CG.prop[o]; else CG.prop[o] = c;
+    var d = document.getElementById('cgd_' + o); if(d) d.value = c;
+  } else delete CG.pcom[o];
+  var pl = document.getElementById('cgfp_' + o); if(pl) pl.textContent = c ? '' : 'pendiente';
+  var card = document.getElementById('cgc_' + o);
+  if(card) card.classList.toggle('mov', !!(CG.prop[o] || CG.pcom[o]));
+  CG.marca = cgFecha(f); CG.msg = null;
+  cgVerFecha(CG.marca);
+}
+// si se esta viendo otra semana u otro dia, se vuelve a todas las semanas para ver la que se resalta
+function cgVerFecha(iso){
+  var seVe = !iso || CG.semana === 'TODAS'
+          || (CG.semana === 'ATR' ? iso < cgLunes(CG_HOY) : (cgLunes(iso) === CG.semana && (CG.dia === 'TODOS' || CG.dia === iso)));
+  if(!seVe){ CG.semana = 'TODAS'; CG.dia = 'TODOS'; CG.form = null; cgPintar(); }
+  else cgRefrescarIzq();
+}
+function cgAbrirMover(o){ CG.form = o; cgPintar(); }
+// check: las fechas quedan fijas y se suman a lo que vas a confirmar; la tuerca las vuelve a abrir (sin check)
+function cgCheck(o){
+  var f = cgBusca(o);
+  if(!f) return;
+  var k = cgFecha(f);
+  if(CG.check[o]) delete CG.check[o];
+  else {
+    if(!k){ alert('Pon la fecha de despacho.'); return; }
+    if(f.fechaCom && k > aISO(f.fechaCom)){ alert('El despacho no puede ser después de la fecha comercial (' + f.fechaCom + ').'); return; }
+    CG.check[o] = true;
+  }
+  CG.marca = k; CG.msg = null;
+  var card = document.getElementById('cgc_' + o);
+  if(card) card.outerHTML = cgCard(f);
+  cgVerFecha(k);
+}
+function cgVerTab(t){ CG.tab = t; CG.filtro = ''; CG.cli = ''; CG.msg = null; cgPintar(); }
+
+// fecha comercial: la tuerca abre; el check cierra (con el motivo si cambia una fecha ya dada)
+function cgCheckCom(o){
+  var f = cgBusca(o);
+  if(!f) return;
+  var ed = CG.ed[o], dA = f.clave || '', cA = aISO(f.fechaCom) || '';
+  if(!ed) CG.ed[o] = { desp:dA, com:cA, motivo:'', ck:false };              // tuerca: se abre
+  else if(ed.ck) ed.ck = false;                                            // tuerca: volver a cambiar
+  else if(ed.desp === dA && ed.com === cA){ delete CG.ed[o]; delete CG.prop[o]; }   // check sin cambios: queda como estaba
+  else {
+    if(cA && !ed.com){ alert('La fecha comercial no se puede dejar vacía: ya se la dieron.'); return; }
+    if(ed.com && ed.desp > ed.com){ alert('El despacho no puede ser después de la fecha comercial.'); return; }
+    var cambiaCom = cA && ed.com !== cA, primera = !cA && !!ed.com;
+    if((cambiaCom || (ed.desp !== dA && !primera)) && !ed.motivo.trim()){
+      alert(cambiaCom ? 'Escribe el motivo del cambio: Comercial lo va a ver.' : 'Escribe el motivo del cambio de despacho.');
+      var mi = document.getElementById('cgmc_' + o); if(mi) mi.focus();
+      return;
+    }
+    ed.ck = true;
+  }
+  CG.msg = null;
+  var card = document.getElementById('cgc_' + o);
+  if(card) card.outerHTML = cgCardCom(f);
+  cgRefrescarIzq();
+}
+function cgProponerB(o, inp){
+  var f = cgBusca(o), ed = CG.ed[o];
+  if(!f || !ed) return;
+  var v = inp.value || ed.desp;
+  if(ed.com && v > ed.com){ alert('El despacho no puede ser después de la fecha comercial (' + aDMA(ed.com) + ').'); v = ed.com; }
+  inp.value = v; ed.desp = v;
+  if(v !== f.clave) CG.prop[o] = v; else delete CG.prop[o];
+  CG.marca = v; CG.msg = null;
+  var t = document.getElementById('cgca_' + o); if(t) t.innerHTML = cgCambioTxt(f);
+  cgVerFecha(v);
+}
+function cgProponerFCB(o, inp){
+  var f = cgBusca(o), ed = CG.ed[o];
+  if(!f || !ed) return;
+  var c = inp.value || '';
+  ed.com = c;
+  if(c){
+    if(!ed.desp || ed.desp > c) ed.desp = c;      // el despacho confirmado se queda, salvo que quede despues (Christian, 03/12)
+    var d = document.getElementById('cgde_' + o); if(d) d.value = ed.desp;
+    if(ed.desp !== f.clave) CG.prop[o] = ed.desp; else delete CG.prop[o];
+    CG.marca = ed.desp;
+  }
+  CG.msg = null;
+  var t = document.getElementById('cgca_' + o); if(t) t.innerHTML = cgCambioTxt(f);
+  cgVerFecha(CG.marca);
+}
+function cgMotivo(o, v){ if(CG.ed[o]) CG.ed[o].motivo = v; }
+
+function cgGuardarCambiosCom(){
+  if(!usuario){ cambiarNombre(); if(!usuario) return; }
+  var cam = cgCambiosCom();
+  if(!cam.length) return;
+  var celda = function(a, b){ return a === b ? (a ? aDMA(a) : 'pendiente') : (a ? aDMA(a) : 'pendiente') + ' &rarr; <b>' + (b ? aDMA(b) : 'pendiente') + '</b>'; };
+  var filas = cam.map(function(f){
+    var ed = CG.ed[f.orden], dA = f.clave || '', cA = aISO(f.fechaCom) || '';
+    return '<tr><td><b>' + esc(f.lives) + '</b><br><span class="cgGris">' + esc(f.cliente) + ' &middot; ' + esc(f.combo) + '</span></td>'
+         + '<td>' + celda(dA, ed.desp) + '</td><td>' + celda(cA, ed.com) + '</td><td>' + (ed.motivo ? esc(ed.motivo) : '&mdash;') + '</td></tr>';
+  }).join('');
+  CG.confCom = cam.map(function(f){
+    var ed = CG.ed[f.orden], dA = f.clave || '', cA = aISO(f.fechaCom) || '';
+    // si cambia la fecha comercial se manda tambien el despacho, para que se respete (y no la siga)
+    return { orden:f.orden, fecha:(ed.desp !== dA || ed.com !== cA) ? ed.desp : '', fechaCom:ed.com !== cA ? ed.com : '', motivo:ed.motivo, antes:f.clave || '', antesCom:aISO(f.fechaCom) || '' };
+  });
+  cgAbrirConf('<div class="cgConf">'
+    + '<div class="cgConfCab">¿Guardas ' + (cam.length > 1 ? 'los ' + cam.length + ' cambios' : 'el cambio') + '?</div>'
+    + '<div class="cgConfCuerpo"><div class="cgConfVer">Cambian las fechas de <b>' + cam.length + ' estilo(s)</b>. '
+    + 'Si la fecha comercial ya estaba dada, Comercial ve el motivo.</div>'
+    + '<div class="scroll"><table class="fnew cgTab"><tr><th>ESTILO</th><th>DESPACHO</th><th>FECHA COMERCIAL</th><th>MOTIVO</th></tr>' + filas + '</table></div>'
+    + '<div class="cgConfAyuda">Cada cambio queda registrado con tu nombre, la hora y el motivo.</div>'
+    + '<div class="cgConfPie"><button class="impr" onclick="cgCerrarConf()">Volver</button>'
+    + '<button class="cgBtn" onclick="cgGuardarCambiosComSi(this)">Sí, guardar</button></div></div></div>');
+}
+function cgGuardarCambiosComSi(btn){
+  var items = CG.confCom || [], volver = btn.previousElementSibling;
+  if(!items.length) return;
+  btn.disabled = true; btn.textContent = 'Guardando...';
+  if(volver) volver.disabled = true;
+  google.script.run
+    .withSuccessHandler(function(r){
+      cgCerrarConf();
+      if(!r || !r.ok){ alert(r && r.msg); return; }
+      var malO = {};
+      (r.fallas || []).forEach(function(x){ malO[x.orden] = true; });
+      items.forEach(function(it){ if(!malO[it.orden]){ delete CG.ed[it.orden]; delete CG.prop[it.orden]; } });
+      CG.marca = ''; CG.confCom = null;
+      var mal = (r.fallas || []).map(function(x){ var f = cgBusca(x.orden); return esc(f ? f.lives + ' (' + f.combo + ')' : x.orden) + ': ' + esc(x.msg); });
+      CG.msg = { ok:!mal.length, html:'Listo: se guardaron las fechas de <b>' + r.hechos + ' estilo(s)</b>.'
+                 + (mal.length ? '<br>No se pudieron guardar ' + mal.length + ': ' + mal.join('; ') : '') };
+      refrescarTodo();
+      cgCargar();
+    })
+    .withFailureHandler(function(e){
+      btn.disabled = false; btn.textContent = 'Sí, guardar';
+      if(volver) volver.disabled = false;
+      alert('Se cortó la conexión: ' + e.message);
+    })
+    .fechasVarias(cgPaq(btn, 'editar', items));
+}
+
+/* ---------- confirmar todo: solo los que tienen check; antes, el resumen por semana ---------- */
+function cgConfirmarTodo(){
+  if(!usuario){ cambiarNombre(); if(!usuario) return; }
+  var van = [];
+  cgMarcados().sort(cgOrdenReq).forEach(function(f){ var k = cgFecha(f); if(k) van.push({ f:f, k:k }); });
+  if(!van.length){ alert('Toca el check de los requerimientos que vas a confirmar.'); return; }
+  var hoyL = cgLunes(CG_HOY), g = {}, claves = [], tot = { n:0, prendas:0, min:0, faltan:0, espera:0, atr:0 };
+  van.forEach(function(x){
+    var key = x.k < hoyL ? 'ATR' : cgLunes(x.k), m = cgMin(x.f), c = Number(x.f.cant) || 0;
+    if(!g[key]){ g[key] = { n:0, prendas:0, min:0, faltan:0 }; claves.push(key); }
+    g[key].n++; tot.n++; g[key].prendas += c; tot.prendas += c;
+    if(m === null){ g[key].faltan++; tot.faltan++; } else { g[key].min += m; tot.min += m; }
+    if(x.f.espera) tot.espera++;
+    if(key === 'ATR') tot.atr++;
+  });
+  claves.sort(function(a, b){ if(a === 'ATR') return -1; if(b === 'ATR') return 1; return a < b ? -1 : 1; });
+  var capW = cgCapSem(), pasan = [];
+  var filas = claves.map(function(key){
+    var x = g[key], atr = key === 'ATR', t = atr ? cgAtrasados() : cgSemana(key), est = '';
+    if(!atr && capW){
+      est = cgEstTxt(cgEstado(cgVal(t), capW));
+      if(cgVal(t) > capW) pasan.push(cgSem(key));
+    }
+    return '<tr><td><b>' + (atr ? 'Atrasados' : 'Semana ' + cgSem(key)) + '</b><br><span class="cgGris">'
+         + (atr ? 'fecha ya pasada (antes del ' + cgDm(hoyL) + ')' : cgDm(key) + ' al ' + cgDm(cgMas(key, 6))) + '</span></td>'
+         + '<td>' + x.n + '</td><td>' + cgFmt(x.prendas) + '</td>'
+         + '<td><b>' + cgFmt(x.min) + '</b>' + (x.faltan ? '<br><span class="cgGris">' + x.faltan + ' sin minutaje</span>' : '') + '</td>'
+         + '<td>' + cgFmt(t.total) + ' min<br><span class="cgGris">' + cgFmt(t.prendas) + ' prendas</span></td>'
+         + (capW ? '<td>' + (est || '&mdash;') + '</td>' : '') + '</tr>';
+  }).join('');
+  var nSem = claves.filter(function(k){ return k !== 'ATR'; }).length;
+  var sinCk = cgPendientes().length - tot.n;
+  var ver = 'Vas a confirmar la fecha de los <b>' + tot.n + ' requerimiento(s) con check</b>: <b>' + cgFmt(tot.min) + ' min</b> y <b>'
+          + cgFmt(tot.prendas) + ' prendas</b>' + (nSem ? ' en ' + nSem + ' semana(s)' : '') + '.'
+          + (capW ? ' Con una capacidad de ' + cgFmt(capW) + ' ' + cgUni() + ' por semana, ' + (pasan.length
+                ? '<b>se pasa' + (pasan.length > 1 ? 'n las semanas ' : ' la semana ') + cgLista(pasan) + '</b>.'
+                : '<b>ninguna de esas semanas se pasa</b>.') : '');
+  var notas = [];
+  if(tot.atr) notas.push(tot.atr + ' tiene(n) una fecha de despacho que ya pasó: revísalos antes de confirmar.');
+  if(tot.espera) notas.push(tot.espera + ' está(n) en espera del cliente.');
+  if(tot.faltan) notas.push(tot.faltan + ' sin minutaje: se confirman, pero no suman minutos.');
+  CG.conf = van.map(function(x){
+    var c = x.f.comercial ? (CG.pcom[x.f.orden] || '') : '';
+    return { orden:x.f.orden, fecha:x.k, fechaCom:c, soloDespacho:x.f.comercial && !c && !x.f.fechaCom, antes:x.f.clave || '' };
+  });
+  var nCom = CG.conf.filter(function(it){ return it.fechaCom; }).length, nSolo = CG.conf.filter(function(it){ return it.soloDespacho; }).length;
+  CG.confN = { com:nCom, solo:nSolo };
+  CG.confMin = tot.min; CG.confPr = tot.prendas;
+  cgAbrirConf('<div class="cgConf">'
+    + '<div class="cgConfCab">¿Confirmas los ' + tot.n + ' con check?</div>'
+    + '<div class="cgConfCuerpo"><div class="cgConfVer">' + ver + '</div>'
+    + '<div class="scroll"><table class="fnew cgTab"><tr><th>SEMANA</th><th>REQUERIMIENTOS</th><th>PRENDAS</th><th>MIN. QUE SE CONFIRMAN</th>'
+    + '<th>TOTAL DE LA SEMANA</th>' + (capW ? '<th>CAPACIDAD (' + cgUni().toUpperCase() + ')</th>' : '') + '</tr>' + filas
+    + '<tr class="cgTotR"><td>Total</td><td>' + tot.n + '</td><td>' + cgFmt(tot.prendas) + '</td><td>' + cgFmt(tot.min) + '</td><td></td>' + (capW ? '<td></td>' : '') + '</tr>'
+    + '</table></div>'
+    + '<div class="cgConfAyuda">«Total de la semana» es toda su carga (por cortar, en costura, con check y por confirmar).'
+    + (sinCk ? ' Los ' + sinCk + ' sin check siguen por confirmar.' : '') + '</div>'
+    + (notas.length ? '<div class="cgConfNota">' + notas.join('<br>') + '</div>' : '')
+    + '<div class="cgConfNota" style="background:#E3F4EC;border-color:var(--ok);color:var(--azul)">'
+    + (nCom ? '<b>' + nCom + ' con fecha comercial:</b> se comprometen con Comercial; Comercial los ve en Seguimiento de protos.' : '')
+    + (nCom && nSolo ? '<br>' : '')
+    + (nSolo ? '<b>' + nSolo + ' solo despacho:</b> la fecha comercial queda pendiente; se la das después en «Fecha comercial».' : '')
+    + (!nCom && !nSolo ? 'Se confirma la fecha de despacho.' : '') + '</div>'
+    + '<div class="cgConfAyuda">Cada uno queda registrado con tu nombre y la hora.</div>'
+    + '<div class="cgConfPie"><button class="impr" onclick="cgCerrarConf()">Volver</button>'
+    + '<button class="cgBtn" onclick="cgConfirmarTodoSi(this)">Sí, confirmar</button></div></div></div>');
+}
+function cgAbrirConf(html){
+  cgCerrarConf();
+  var d = document.createElement('div');
+  d.id = 'cgConf'; d.className = 'cgConfFondo'; d.innerHTML = html;
+  d.onclick = function(e){ if(e.target === d) cgCerrarConf(); };
+  document.body.appendChild(d);
+}
+// un mismo intento lleva siempre el mismo token (no se graba dos veces)
+function cgPaq(btn, que, items){ var p = { que:que, items:items }; p.token = tokenPara(btn, p); return p; }
+function cgCerrarConf(){ var e = document.getElementById('cgConf'); if(e) e.parentNode.removeChild(e); }
+
+function cgConfirmarTodoSi(btn){
+  var items = CG.conf || [], min = CG.confMin || 0, pr = CG.confPr || 0, volver = btn.previousElementSibling;
+  if(!items.length) return;
+  btn.disabled = true; btn.textContent = 'Confirmando...';
+  if(volver) volver.disabled = true;
+  google.script.run
+    .withSuccessHandler(function(r){
+      cgCerrarConf();
+      if(!r || !r.ok){ alert(r && r.msg); return; }
+      var malC = {}; (r.fallas || []).forEach(function(x){ malC[x.orden] = true; });
+      items.forEach(function(it){ delete CG.check[it.orden]; if(!malC[it.orden]){ delete CG.prop[it.orden]; delete CG.pcom[it.orden]; } });
+      CG.marca = ''; CG.conf = null;
+      var mal = (r.fallas || []).map(function(x){ var f = cgBusca(x.orden); return esc(f ? f.lives + ' (' + f.combo + ')' : x.orden) + ': ' + esc(x.msg); });
+      CG.msg = { ok:!mal.length, html:'Listo: se confirmó la fecha de <b>' + r.hechos + ' requerimiento(s)</b>' + (mal.length ? '' : ' (' + cgFmt(min) + ' min &middot; ' + cgFmt(pr) + ' prendas)') + (!mal.length && CG.confN && CG.confN.com ? ': ' + CG.confN.com + ' con fecha comercial' : '')
+                 + (!mal.length && CG.confN && CG.confN.solo ? (CG.confN.com ? ' y ' : ': ') + CG.confN.solo + ' solo despacho (su fecha comercial queda pendiente)' : '')
+                 + '. Ahora están en la pestaña «Fecha comercial».'
+                 + (mal.length ? '<br>No se pudieron confirmar ' + mal.length + ': ' + mal.join('; ') : '') };
+      refrescarTodo();
+      cgCargar();
+    })
+    .withFailureHandler(function(e){
+      btn.disabled = false; btn.textContent = 'Sí, confirmar';
+      if(volver) volver.disabled = false;
+      alert('Se cortó la conexión: ' + e.message);
+    })
+    .fechasVarias(cgPaq(btn, 'confirmar', items));
+}
+
+// mover un estilo ya confirmado, con motivo
+function cgGuardarMover(btn, o){
+  if(!usuario){ cambiarNombre(); if(!usuario) return; }
+  var f = cgBusca(o), v = document.getElementById('cgmf_' + o).value, motivo = document.getElementById('cgmm_' + o).value.trim();
+  if(!v || v === f.clave){ alert('Elige la nueva fecha de despacho.'); return; }
+  if(!motivo){ alert('Escribe el motivo del cambio.'); document.getElementById('cgmm_' + o).focus(); return; }
+  if(!confirm('¿Mueves el despacho de ' + f.lives + ' del ' + aDMA(f.clave) + ' al ' + aDMA(v) + '?')) return;
+  btn.disabled = true; btn.textContent = 'Guardando...';
+  google.script.run
+    .withSuccessHandler(function(r){
+      if(!r || !r.ok){ btn.disabled = false; btn.textContent = 'Guardar'; alert(r && r.msg); return; }
+      if((r.fallas || []).length){ alert(r.fallas[0].msg); CG.form = null; refrescarTodo(); cgCargar(); return; }
+      CG.form = null;
+      var paso = !!(f.fechaCom && v > aISO(f.fechaCom));
+      CG.msg = paso
+        ? { html:'Despacho de <b>' + esc(f.lives) + '</b> movido al ' + cgNomDia(v) + '. Ojo: quedó después de la fecha que tiene Comercial ('
+                 + esc(f.fechaCom) + '); cámbiasela después, con su motivo.' }
+        : { ok:true, html:'Despacho de <b>' + esc(f.lives) + '</b> movido al ' + cgNomDia(v) + '.' };
+      refrescarTodo();
+      cgCargar();
+    })
+    .withFailureHandler(function(e){ btn.disabled = false; btn.textContent = 'Guardar'; alert('Se cortó la conexión: ' + e.message); })
+    .fechasVarias(cgPaq(btn, 'editar', [{ orden:o, fecha:v, fechaCom:'', motivo:motivo, antes:f.clave || '', antesCom:aISO(f.fechaCom) || '' }]));
+}
+
 
 /* Por cortar: solo lo que falta cortar. Es tambien el orden dentro de cada fecha y cliente. */
 var ST_POR_CORTAR = ['X CORTE', 'X MOLDE', 'X TELA', 'X TELA / MOLDE'];
@@ -7083,7 +8029,7 @@ button.lsTemaBtn .lsTemaTxt{display:none;font-size:13px;font-weight:700}
   inicio();
 }catch(e){try{document.documentElement.classList.remove('lsTemaPrep');}catch(_){}}})();</script>
 <!-- ===== fin lives-tema v1 (final) ===== -->
-<script>window.LS_BOT={pagina:'',llave:'sb_publishable_1g-n6UT70EUlNAo8Lyc04w_jKR4LpXZ',botones:{"WIP-COM": "#pMenu .tarjeta[onclick=\"abrir('ingreso')\"]", "WIP-DES": "#pMenu .tarjeta[onclick=\"abrir('desarrollo')\"]", "WIP-PRG": "#pMenu .tarjeta[onclick=\"abrir('entregar')\"]", "WIP-BUS": "#pMenu .tarjeta[onclick=\"abrir('buscar')\"]", "WIP-REG": "button[onclick=\"panelRegistrar()\"]", "WIP-EDI": "button[onclick=\"panelEditar()\"]", "WIP-CMT": "#o_COMENT", "WIP-ESP": "button[onclick=\"guardarEspera(this)\"]", "WIP-REV": "#btnRevisar", "WIP-XLS": "#btnExcel", "WIP-IMP": "#btnImpr", "WCO-REG": "body[data-ls-area=\"corte\"] #pMenuArea .tarjeta[onclick=\"abrirArea()\"]", "WCO-SEG": "body[data-ls-area=\"corte\"] #mnSegundo", "WCS-REG": "body[data-ls-area=\"costura\"] #pMenuArea .tarjeta[onclick=\"abrirArea()\"]", "WCS-SEG": "body[data-ls-area=\"costura\"] #mnSegundo", "WIN-REG": "body[data-ls-area=\"inspeccion\"] #pMenuArea .tarjeta[onclick=\"abrirArea()\"]", "WIN-SEG": "body[data-ls-area=\"inspeccion\"] #mnSegundo", "WIN-ENT": "body[data-ls-area=\"inspeccion\"] #mnTercero", "WSE-REG": "body[data-ls-area=\"servicio\"] #pMenuArea .tarjeta[onclick=\"abrirArea()\"]", "WSE-SEG": "body[data-ls-area=\"servicio\"] #mnSegundo", "WNG-ING": "body[data-ls-area=\"ingenieria\"] button[onclick=\"guardarDes(this)\"]", "WPR-FEC": "button[onclick^=\"asignarFechaCom(\"]", "WMO-CMT": "button[onclick=\"comentarioMolde()\"]"}};</script>
+<script>window.LS_BOT={pagina:'',llave:'sb_publishable_1g-n6UT70EUlNAo8Lyc04w_jKR4LpXZ',botones:{"WIP-COM": "#pMenu .tarjeta[onclick=\"abrir('ingreso')\"]", "WIP-DES": "#pMenu .tarjeta[onclick=\"abrir('desarrollo')\"]", "WIP-PRG": "#pMenu .tarjeta[onclick=\"abrir('entregar')\"]", "WIP-BUS": "#pMenu .tarjeta[onclick=\"abrir('buscar')\"]", "WIP-REG": "button[onclick=\"panelRegistrar()\"]", "WIP-EDI": "button[onclick=\"panelEditar()\"]", "WIP-CMT": "#o_COMENT", "WIP-ESP": "button[onclick=\"guardarEspera(this)\"]", "WIP-REV": "#btnRevisar", "WIP-XLS": "#btnExcel", "WIP-IMP": "#btnImpr", "WCO-REG": "body[data-ls-area=\"corte\"] #pMenuArea .tarjeta[onclick=\"abrirArea()\"]", "WCO-SEG": "body[data-ls-area=\"corte\"] #mnSegundo", "WCS-REG": "body[data-ls-area=\"costura\"] #pMenuArea .tarjeta[onclick=\"abrirArea()\"]", "WCS-SEG": "body[data-ls-area=\"costura\"] #mnSegundo", "WIN-REG": "body[data-ls-area=\"inspeccion\"] #pMenuArea .tarjeta[onclick=\"abrirArea()\"]", "WIN-SEG": "body[data-ls-area=\"inspeccion\"] #mnSegundo", "WIN-ENT": "body[data-ls-area=\"inspeccion\"] #mnTercero", "WSE-REG": "body[data-ls-area=\"servicio\"] #pMenuArea .tarjeta[onclick=\"abrirArea()\"]", "WSE-SEG": "body[data-ls-area=\"servicio\"] #mnSegundo", "WNG-ING": "body[data-ls-area=\"ingenieria\"] button[onclick=\"guardarDes(this)\"]", "WPR-FEC": "button[onclick^=\"asignarFechaCom(\"]", "WIP-CAR": "#btnGrafico", "WIP-CPC": ".cgTabs [data-t=pend],.cgPane_pend", "WIP-CFC": ".cgTabs [data-t=com],.cgPane_com", "WIP-CCO": "button[onclick=\"cgConfirmarTodo()\"]", "WIP-CGC": "button[onclick=\"cgGuardarCambiosCom()\"]", "WIP-CMV": ".cgMover", "WIP-CAP": "#cgCapBtn", "WMO-CMT": "button[onclick=\"comentarioMolde()\"]"}};</script>
 <!-- ===== lives-botones v1 · 2026-12-02 · control de botones por persona (bot_api). La pantalla declara window.LS_BOT = {pagina, botones:{CODIGO:selector}}.
      Esconde lo apagado y anota el uso. Si la base no responde, todo se ve. No reemplaza los permisos de guardar. ===== -->
 <script id="lsBotJs">(function(){
