@@ -882,11 +882,10 @@ html.lsPoOn body>*:not(#lsPo){visibility:hidden!important}
   .fnew input.fcom{border-color:#A9D6C5;}
 
   /* seccion Comercial de la ficha y la espera del cliente */
-  .comBox{border:1px solid var(--linea);border-radius:12px;padding:14px 16px;background:#F6FAF8;margin-bottom:14px;}
-  .comBox .comEstado{font-size:15px;margin-bottom:8px;}
-  .comBox .comEspera{background:#FEF3E2;border:1px solid #F5C77E;border-radius:9px;padding:8px 12px;
+  .comEstado{font-size:15px;margin-bottom:8px;}
+  .comEspera{background:#FEF3E2;border:1px solid #F5C77E;border-radius:9px;padding:8px 12px;
                      color:#7A4405;font-size:14px;margin-bottom:10px;}
-  .comBox .comEspera span{color:#5f6368;font-size:13px;}
+  .comEspera span{color:#5f6368;font-size:13px;}
   .banda.espera{background:#B45309;}
   .est .esperaLinea{font-size:12.5px;color:#7A4405;margin-top:4px;}
 
@@ -931,6 +930,26 @@ html.lsPoOn body>*:not(#lsPo){visibility:hidden!important}
   .fila2 .busc{flex:1;min-width:230px;}
   .fila1 .cel{flex:0 0 auto;min-width:255px;}
   .fila1{align-items:flex-end;}
+  .filaPE{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:end;}
+  .filaPE .selsPE,.filaPE .pcPE{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;}
+  .filaPE .selsPE .cel{flex:1 1 200px;min-width:150px;max-width:300px;}
+  .filaPE .busc{flex:1 1 220px;min-width:200px;}
+  .filaPE .totFila{display:flex;gap:10px;min-width:210px;}
+  .filaPE .totFila > *{flex:1 1 0;}
+  .filaPE .selsPE .busc{max-width:none;}
+  .filaPE .derBQ{display:flex;flex-direction:column;gap:8px;min-width:210px;}
+  .filaPE .derBQ .impr{align-self:stretch;padding:9px 16px;}
+  .filaPE .impr{align-self:flex-end;text-align:center;}
+  .impr.porCortar.on{background:#0F7A5A;border-color:#0F7A5A;color:#fff;}
+  .filaPE select,.filaPE input{width:100%;padding:12px;font-size:15px;background:#fff;
+           border:1px solid var(--linea);border-radius:8px;outline:none;font-family:inherit;color:var(--texto);}
+  .filaPE select:focus,.filaPE input:focus{border-color:var(--azul);}
+  @media (max-width:760px){
+    .filaPE{grid-template-columns:minmax(0,1fr);}
+    .filaPE .selsPE .cel{flex:1 1 100%;max-width:none;}
+    .filaPE .tot{white-space:normal;}
+  }
+  td.sinMin{color:#8A5A00;font-size:12px;}
   .fila1 select,.fila2 select,.fila2 input,#arTexto{width:100%;padding:12px;font-size:15px;background:#fff;
            border:1px solid var(--linea);border-radius:8px;outline:none;
            font-family:inherit;color:var(--texto);}
@@ -1161,30 +1180,37 @@ html[data-tema="oscuro"] #btnAtras{background:#112A25!important;color:#3CC495!im
     <div id="barraNuevos"></div>
     <div id="barraEsperas"></div>
     <div class="filtros">
-      <div class="fila1">
-        <div class="cel">
-          <div class="etf">Semana de despacho</div>
-          <select id="semanas" onchange="filtrarSemana(this.value)"></select>
+      <div class="filaPE">
+        <div class="selsPE">
+          <div class="cel">
+            <div class="etf">Semana de despacho</div>
+            <select id="semanas" onchange="filtrarSemana(this.value)"></select>
+          </div>
+          <div class="cel">
+            <div class="etf">Status</div>
+            <select id="estados" onchange="filtrarStatus(this.value)"></select>
+          </div>
         </div>
-        <div class="cel">
-          <div class="etf">Status</div>
-          <select id="estados" onchange="filtrarStatus(this.value)"></select>
+        <div class="totFila">
+          <div class="tot" id="tot">
+            <div class="tv" id="totV">0</div>
+            <div class="te" id="totE">prendas</div>
+          </div>
+          <div class="tot" id="totMin">
+            <div class="tv" id="minV">0</div>
+            <div class="te" id="minE">minutos</div>
+          </div>
         </div>
-        <div style="flex:1"></div>
-        <div class="tot" id="tot">
-          <div class="tv" id="totV">0</div>
-          <div class="te" id="totE">prendas</div>
+        <div class="pcPE">
+          <div class="cel busc">
+            <div class="etf">Buscar</div>
+            <input id="buscaPE" placeholder="Estilo, cliente, orden, color, tela..." autocomplete="off">
+          </div>
+          <button class="impr porCortar" id="btnPorCortar" aria-pressed="false" onclick="togglePorCortar()"
+                  title="Muestra solo lo que falta cortar: X CORTE, X MOLDE, X TELA y X TELA / MOLDE">&#9986; Por cortar</button>
         </div>
-        <div class="tot" id="totMin">
-          <div class="tv" id="minV">0</div>
-          <div class="te" id="minE">minutos</div>
-        </div>
-        <button class="impr" id="btnImpr" onclick="imprimirWip()">&#128424; Imprimir</button>
-      </div>
-      <div class="fila2">
-        <div class="cel busc">
-          <div class="etf">Buscar</div>
-          <input id="buscaPE" placeholder="Estilo, cliente, orden, color, tela..." autocomplete="off">
+        <div class="totFila" id="btnsPE">
+          <button class="impr" id="btnImpr" onclick="imprimirWip()">&#128424; Imprimir</button>
         </div>
       </div>
     </div>
@@ -1197,17 +1223,29 @@ html[data-tema="oscuro"] #btnAtras{background:#112A25!important;color:#3CC495!im
   <div id="pBuscar" style="display:none">
     <div id="bqAviso"></div>
     <div class="filtros">
-      <div class="fila2">
-        <div class="cel" id="bqFaseCel">
-          <div class="etf">Fase</div>
-          <select id="bqEstado" onchange="BQ.soloSinMin=false;BQ.tope=BQ_TOPE;pintarBQ()"></select>
+      <div class="filaPE">
+        <div class="selsPE">
+          <div class="cel" id="bqCliCel">
+            <div class="etf">Cliente</div>
+            <select id="bqCliente" onchange="BQ.soloSinMin=false;BQ.tope=BQ_TOPE;pintarBQ()"></select>
+          </div>
+          <div class="cel" id="bqFaseCel">
+            <div class="etf">Fase</div>
+            <select id="bqEstado" onchange="BQ.soloSinMin=false;BQ.tope=BQ_TOPE;pintarBQ()"></select>
+          </div>
+          <div class="cel busc">
+            <div class="etf">Buscar</div>
+            <input id="bqTexto" placeholder="Estilo, cliente, orden, color, tela..." autocomplete="off">
+          </div>
         </div>
-        <div class="cel busc">
-          <div class="etf">Buscar</div>
-          <input id="bqTexto" placeholder="Estilo, cliente, orden, color, tela..." autocomplete="off">
-        </div>
-        <button class="impr" id="btnExcel" onclick="descargarExcel()"
+        <div class="derBQ">
+          <div class="tot" id="bqTot">
+            <div class="tv" id="bqTotV">0</div>
+            <div class="te" id="bqTotE">prendas en total</div>
+          </div>
+          <button class="impr" id="btnExcel" onclick="descargarExcel()"
                 title="Baja en Excel lo que esta filtrado, con la fecha y hora de cada etapa">&#11015; Descargar Excel</button>
+        </div>
       </div>
     </div>
     <div id="bqLista"></div>
@@ -1537,8 +1575,8 @@ html[data-tema="oscuro"] #btnAtras{background:#112A25!important;color:#3CC495!im
   function _textoEspera(t){ return t === 'PINNED' ? 'pinned' : (t === 'TELA' ? 'tela' : 'avios'); }
   function _fraseEspera(mv){
     var t = _norm(mv.tipo), que = _textoEspera(_norm(mv.detalle));
-    if (t === 'EN ESPERA')     return 'EN ESPERA DE ' + que.toUpperCase() + ' DEL CLIENTE  \u2014  llega ' + mv.despues;
-    if (t === 'CAMBIO ESPERA') return 'ESPERA DE ' + que.toUpperCase() + ' REPROGRAMADA  \u2014  de ' + mv.antes + ' a ' + mv.despues;
+    if (t === 'EN ESPERA')     return 'EN ESPERA DE ' + que.toUpperCase() + ' DEL CLIENTE  \u2014  ' + (mv.despues ? 'llega ' + mv.despues : 'sin fecha de llegada');
+    if (t === 'CAMBIO ESPERA') return 'ESPERA DE ' + que.toUpperCase() + ' ACTUALIZADA  \u2014  llegada: de ' + (mv.antes || 'sin fecha') + ' a ' + (mv.despues || 'sin fecha');
     return 'LLEGO ' + que.toUpperCase() + ' DEL CLIENTE  \u2014  sale de espera';
   }
   function _espera(f){
@@ -1628,7 +1666,7 @@ html[data-tema="oscuro"] #btnAtras{background:#112A25!important;color:#3CC495!im
         out.push({ orden:orden, lives:_txt(f.lives), cliente:_txt(f.cliente), grupo:_txt(f.grupo), fase:_txt(f.fase),
                    combo:_txt(f.combo), cant:_txt(f.cant), talla:_txt(f.talla), status:_txt(f.status), freq:_txt(f.freq),
                    xf: fxf ? _fechaTexto(fxf) : '', iso: fxf ? _iso(fxf) : '',
-                   origen:'COMERCIAL', minutos:_num(f.minutos),
+                   origen:'COMERCIAL', minutos:_num(f.minutos), confirmada: Number(orden) < Number(DATOS.ordenDesde) || !!_conf()[orden],
                    quien: _txt(f.ejecutiva), fechaCom:'' });
       }
       out.sort(function(a, b){ return Number(b.orden) - Number(a.orden); });
@@ -1735,6 +1773,15 @@ html[data-tema="oscuro"] #btnAtras{background:#112A25!important;color:#3CC495!im
     var a = Number(String(c[0]).trim()), b = Number(String(c[1]).trim());
     return (!isNaN(a) && !isNaN(b) && a > 0 && b > a);
   }
+  /* Minutos de costura por prenda: columna 24 desde Proto del Excel de gestion (en BASE, 'Fin Costura 1').
+     Vacio o 0 = sin minutaje. { min: numero o '', raro: texto que no es numero } */
+  function _minutajePegado(v){
+    var t = String(v == null ? '' : v).trim();
+    if (!t) return { min:'', raro:'' };
+    if (!/^\d+([.,]\d+)?$/.test(t)) return { min:'', raro:t };
+    var n = Math.round(Number(t.replace(',', '.')) * 100) / 100;
+    return { min: n > 0 ? n : '', raro:'' };
+  }
   function previewIngreso(texto){
     return cargar().then(function(){
       if (!texto || !texto.trim()) return { ok:false, msg:'No pegaste nada.' };
@@ -1759,7 +1806,8 @@ html[data-tema="oscuro"] #btnAtras{background:#112A25!important;color:#3CC495!im
         else orden = String(++correlativo);
         var cliente = dato('Cliente'), fase = dato('Fase'), fReq = _fecha(dato('Fecha Solcitud Comercial'));
         var sigla = T.siglas[_norm(cliente)], dias = _diasDeFase(fase), xf = fReq ? _diaHabil(fReq, dias) : null;
-        var o = { orden:orden, proto:dato('Proto'), ejecutiva:dato('Usuario'), freq: fReq ? _fechaTexto(fReq) : '',
+        var mp = _minutajePegado(dato('Fin Costura 1'));
+        var o = { orden:orden, minutos:mp.min, proto:dato('Proto'), ejecutiva:dato('Usuario'), freq: fReq ? _fechaTexto(fReq) : '',
                   cliente:cliente, grupo: sigla ? (sigla + '-000') : 'VARIOS', lives:dato('Estilo Lives'),
                   estcli:dato('Estilo Cliente'), fase:fase, codigo:dato('Item'), articulo:dato('Tela'), combo:dato('Color'),
                   cant:dato('Prendas prog'), talla:dato('Tallas'), dias:dias, xf: xf ? _fechaTexto(xf) : '',
@@ -1771,6 +1819,7 @@ html[data-tema="oscuro"] #btnAtras{background:#112A25!important;color:#3CC495!im
         if (!fReq) pr.push('sin fecha requerida, no se pudo calcular XF REAL');
         if (!o.fase) pr.push('sin fase');
         else if (!_faseEnLista(o.fase)) pr.push('la fase "' + o.fase + '" no esta en la lista de fases: esta fila NO se grabara. Avisa a Desarrollo para que la agregue');
+        if (mp.raro) pr.push('el minutaje del Excel no es un numero (' + mp.raro + '): entra sin minutaje');
         if (existen[_norm(o.orden)]) pr.push('el ORDEN ' + o.orden + ' YA EXISTE');
         if (enLote[_norm(o.orden)]) pr.push('ORDEN repetido dentro de este pegado');
         /* Errores de fórmula copiados del Excel (#N/A, #ERROR!...): esa fila no se graba */
@@ -1911,7 +1960,8 @@ html[data-tema="oscuro"] #btnAtras{background:#112A25!important;color:#3CC495!im
         minutos:_txt(f.minutos), freq:_txt(f.freq), xf:_txt(f.xf), telaReal:_txt(f.telaReal),
         aviosProy:_txt(f.aviosProy), aviosReal:_txt(f.aviosReal), faltaAvios:false, molde:_txt(f.molde), editables:[],
         fechaCom:_txt(f.fechaCom), analista:_txt(f.analista), faltaCom:false,
-        espera:_norm(f.espera), esperaMotivo:_txt(f.esperaMotivo), esperaLlega:_txt(f.esperaLlega), faltaEspera:false
+        espera:_norm(f.espera), esperaMotivo:_txt(f.esperaMotivo), esperaLlega:_txt(f.esperaLlega), faltaEspera:false,
+        confirmada: Number(orden) < Number(DATOS.ordenDesde) || !!_conf()[_txt(orden)]
       };
       d.telaProy = _telaProy(f);
       var fu = DATOS.fasesUso || [];
@@ -2319,6 +2369,7 @@ function abrir(cual){
     BQ.modo = '';
     BQ.tope = BQ_TOPE;
     document.getElementById('bqFaseCel').style.display = '';
+    ['bqCliCel','bqTot'].forEach(function(x){ document.getElementById(x).style.display = ''; });
     document.getElementById('btnExcel').style.display = '';
     document.getElementById('pBuscar').style.display = 'block';
     titulo('BUSQUEDA DE ESTILOS','Todo el WIP: vigentes, entregados y cancelados');
@@ -2406,11 +2457,12 @@ function pintarPreview(r){
      + '<br>' + (r.traeOrden
          ? 'El pegado ya traia la columna ORDEN, se respeta la tuya.'
          : 'El ORDEN se genera solo, siguiendo desde el ' + r.desdeOrden + '.')
+     + '<br>' + textoMinPegado(r.filas)
      + '</div>';
 
   h += '<div class="scroll"><table class="t"><tr>'
      + '<th>ORDEN</th><th>PROTO</th><th>CLIENTE</th><th>GRUPO</th><th>ESTILO LIVES</th>'
-     + '<th>FASE</th><th>COMBO</th><th>CANT</th><th>TALLA</th>'
+     + '<th>FASE</th><th>COMBO</th><th>CANT</th><th>TALLA</th><th>MINUTAJE</th>'
      + '<th>REQUERIDA</th><th>DIAS</th><th>XF REAL</th><th>SEM</th></tr>';
 
   for(var j=0;j<r.filas.length;j++){
@@ -2420,16 +2472,23 @@ function pintarPreview(r){
        + '<td>' + esc(f.cliente) + '</td><td class="calc">' + esc(f.grupo) + '</td>'
        + '<td>' + esc(f.lives) + '</td><td>' + esc(f.fase) + '</td>'
        + '<td>' + esc(f.combo) + '</td><td>' + esc(f.cant) + '</td>'
-       + '<td>' + esc(f.talla) + '</td><td>' + esc(f.freq) + '</td>'
+       + '<td>' + esc(f.talla) + '</td>'
+       + (f.minutos !== '' ? '<td><b>' + esc(f.minutos) + '</b></td>' : '<td class="sinMin">sin minutaje</td>')
+       + '<td>' + esc(f.freq) + '</td>'
        + '<td class="calc">' + esc(f.dias) + '</td><td class="calc">' + esc(f.xf) + '</td>'
        + '<td class="calc">' + esc(f.semana) + '</td></tr>';
-    if(f.alerta) h += '<tr class="mala"><td colspan="13" class="nota">&#9888; ' + esc(f.alerta) + '</td></tr>';
+    if(f.alerta) h += '<tr class="mala"><td colspan="14" class="nota">&#9888; ' + esc(f.alerta) + '</td></tr>';
   }
   h += '</table></div><div class="paso">3 &middot; Grabar</div>';
   if(graves) h += '<div class="error">Hay ' + graves + ' orden(es) que ya existen. Esas se saltan; las demas si se graban.</div>';
   h += '<button class="btn verde" onclick="grabar(this)">INGRESAR ' + r.filas.length + ' REQUERIMIENTO(S)</button>'
      + '<button class="plano" onclick="limpiar()">Cancelar y limpiar</button>';
   c.innerHTML = h;
+}
+
+function textoMinPegado(filas){
+  var con = filas.filter(function(f){ return f.minutos !== ''; }).length, sin = filas.length - con;
+  return 'Minutaje: ' + con + ' con minutaje del Excel' + (sin ? ' &middot; <b>' + sin + ' sin minutaje</b> (se pone a mano en B&uacute;squeda de estilos)' : '') + '.';
 }
 
 function grabar(btn){
@@ -2730,7 +2789,37 @@ var ST_AMBOS = 'X TELA / MOLDE';
 var ST_QUE_INCLUYEN_AMBOS = ['X MOLDE'];
 function incluyeAmbos(st){ return ST_QUE_INCLUYEN_AMBOS.indexOf(norm(st)) >= 0; }
 
+/* Por cortar: solo lo que falta cortar. Es tambien el orden dentro de cada fecha y cliente. */
+var ST_POR_CORTAR = ['X CORTE', 'X MOLDE', 'X TELA', 'X TELA / MOLDE'];
+function esPorCortar(f){ return ST_POR_CORTAR.indexOf(norm(claveSt(f))) >= 0; }
+function marcaPorCortar(){
+  var b = document.getElementById('btnPorCortar');
+  if(!b) return;
+  b.classList.toggle('on', !!PE.porCortar);
+  b.setAttribute('aria-pressed', PE.porCortar ? 'true' : 'false');
+}
+function togglePorCortar(){
+  PE.porCortar = !PE.porCortar;
+  if(PE.porCortar && PE.status !== 'TODOS' && ST_POR_CORTAR.indexOf(norm(PE.status)) < 0) PE.status = 'TODOS';
+  marcaPorCortar();
+  PE.tope = PE_TOPE;
+  pintarFiltros(); pintarPE();
+}
+function ordenPorCortar(lista){
+  var rango = {}, primero = {}, pos = {};
+  ST_POR_CORTAR.forEach(function(s, i){ rango[s] = i; });
+  var k = function(f){ return (f.clave || '') + '|' + (f.grupo || ''); };
+  lista.forEach(function(f, i){ if(primero[k(f)] === undefined) primero[k(f)] = i; pos[f.orden] = i; });
+  /* la fecha manda siempre: asi ninguna banda se parte */
+  var dia = {}; lista.forEach(function(f, i){ if(dia[f.clave] === undefined) dia[f.clave] = i; });
+  return lista.slice().sort(function(a, b){
+    return (dia[a.clave] - dia[b.clave]) || (primero[k(a)] - primero[k(b)])
+        || (rango[norm(claveSt(a))] - rango[norm(claveSt(b))]) || (pos[a.orden] - pos[b.orden]);
+  });
+}
+
 function pasaSt(f){
+  if(PE.porCortar && !esPorCortar(f)) return false;
   if(PE.status === 'TODOS') return true;
   var s = claveSt(f);
   if(s === PE.status) return true;
@@ -2790,6 +2879,7 @@ function pintarStatus(){
   var cuenta = {}, lista = [], tot = 0, ambos = 0;
   for(var i=0;i<PE.filas.length;i++){
     var f = PE.filas[i];
+    if(PE.porCortar && !esPorCortar(f)) continue;
     var s = claveSt(f);
     if(cuenta[s] === undefined){ cuenta[s] = 0; lista.push(s); }
     if(pasaSem(f) && pasaBusq(f)){
@@ -2815,7 +2905,7 @@ function pintarStatus(){
   });
 
   var h = '<option value="TODOS"' + (PE.status==='TODOS' ? ' selected' : '') + '>'
-        + 'Todos los status  (' + tot + ')</option>';
+        + (PE.porCortar ? 'Todos por cortar  (' : 'Todos los status  (') + tot + ')</option>';
   for(var j=0;j<lista.length;j++){
     var s2 = lista[j];
     h += '<option value="' + esc(s2) + '"' + (PE.status===s2 ? ' selected' : '') + '>'
@@ -2850,7 +2940,7 @@ function visibles(){
     if(!pasaSem(f) || !pasaSt(f) || !pasaBusq(f)) continue;
     out.push(f);
   }
-  return out;
+  return PE.porCortar ? ordenPorCortar(out) : out;
 }
 
 /* Cuantas lineas se dibujan de una vez. Las bandas nunca se parten: si la
@@ -2874,6 +2964,7 @@ function imprimirWip(){
   }
 
   var filtro = [];
+  if(PE.porCortar) filtro.push('por cortar');
   if(PE.semana !== 'TODAS') filtro.push(PE.semana === 'SIN FECHA' ? 'sin fecha de despacho' : 'semana ' + PE.semana);
   if(PE.status !== 'TODOS') filtro.push(etiquetaStatus(PE.status));
   var t = document.getElementById('buscaPE').value.trim();
@@ -2978,7 +3069,9 @@ function pintarPE(){
   var partes = [];
   if(PE.semana !== 'TODAS') partes.push(PE.semana === 'SIN FECHA' ? 'sin fecha' : 'semana ' + PE.semana);
   if(PE.status !== 'TODOS') partes.push(etiquetaStatus(PE.status));
-  verTotal(prendas, partes.length ? 'prendas · ' + partes.join(' · ') : 'prendas en total');
+  var base = PE.porCortar ? 'prendas por cortar' : 'prendas';
+  verTotal(prendas, partes.length ? base + ' · ' + partes.join(' · ') : (PE.porCortar ? base : 'prendas en total'));
+  marcaPorCortar();
   verMinutaje(lista);
   if(!SOLO_VER) titulo('PROGRAMA WIP', '');
   barraTelaHoy();
@@ -3278,7 +3371,27 @@ function verSinMinutajeAntes(){
   pintarBQ();
 }
 
+/* Clientes del buscador, con cuantos estilos tiene cada uno. Conserva el elegido al recargar. */
+function pintarClientesBQ(){
+  var sel = document.getElementById('bqCliente');
+  var antes = sel.value || 'TODOS', cuenta = {};
+  for(var i=0;i<BQ.filas.length;i++){ var cl = BQ.filas[i].cliente || '(sin cliente)'; cuenta[cl] = (cuenta[cl] || 0) + 1; }
+  var h = '<option value="TODOS">Todos los clientes  (' + BQ.filas.length + ')</option>';
+  Object.keys(cuenta).sort().forEach(function(c){ h += '<option value="' + esc(c) + '">' + esc(c) + '  (' + cuenta[c] + ')</option>'; });
+  sel.innerHTML = h;
+  sel.value = cuenta[antes] ? antes : 'TODOS';
+}
+function clienteBQ(){ return document.getElementById('bqCliente').value || 'TODOS'; }
+/* prendas de TODO lo filtrado, no solo de lo dibujado */
+function totalBQ(res, donde){
+  var pr = 0;
+  res.forEach(function(f){ var n = Number(f.cant); if(f.cant !== '' && f.cant !== null && !isNaN(n)) pr += n; });
+  document.getElementById('bqTotV').textContent = pr.toLocaleString('es-PE');
+  document.getElementById('bqTotE').textContent = donde.length ? 'prendas · ' + donde.join(' · ') : 'prendas en total';
+}
+
 function pintarEstadosBQ(){
+  pintarClientesBQ();
   var h = '<option value="TODAS">Todas las fases  (' + BQ.filas.length + ')</option>';
   for(var i=0;i<BQ.estados.length;i++){
     h += '<option value="' + esc(BQ.estados[i].nombre) + '">'
@@ -3291,7 +3404,7 @@ function pintarBQ(){
   if(BQ.modo === 'entregados') return pintarEntregados();
   var c = document.getElementById('bqLista');
   var t = norm(document.getElementById('bqTexto').value);
-  var st = document.getElementById('bqEstado').value || 'TODAS';
+  var st = document.getElementById('bqEstado').value || 'TODAS', cl = clienteBQ();
 
   /* Con una fase elegida se ven todos los de esa fase, sin escribir nada:
      son grupos acotados y verlos completos es util. Con "todas las fases"
@@ -3299,6 +3412,7 @@ function pintarBQ(){
   if(BQ.soloSinMin){
     var r = sinMinutaje(), res2 = r.falta.concat(r.cero);
     res2.sort(function(a,b){ return Number(b.orden) - Number(a.orden); });
+    totalBQ(res2, ['sin minutaje o en 0']);
     var h2 = '<div class="banda"><div>' + res2.length + ' estilo(s) por completar</div>'
            + '<div class="sub">' + r.falta.length + ' sin minutaje &middot; '
            + r.cero.length + ' en 0</div></div><div class="caja">';
@@ -3311,12 +3425,17 @@ function pintarBQ(){
   }
 
   /* Regla 500: sin fase ni busqueda se ven las 500 ordenes mas nuevas; con filtro, todas las que cumplen. */
-  var sinFiltroBQ = (st === 'TODAS' && t.length < 2);
-  var res = filtradosBQ();
+  var sinFiltroBQ = (st === 'TODAS' && cl === 'TODOS' && t.length < 2);
+  var res = filtradosBQ(), donde = [];
+  if(cl !== 'TODOS') donde.push(cl);
+  if(st !== 'TODAS') donde.push(st);
+  if(t.length >= 2) donde.push('busqueda');
+  totalBQ(res, donde);
 
   if(!res.length){
     c.innerHTML = '<div class="aviso">'
                 + (t.length >= 2 ? 'No encontre ningun estilo con eso' : 'No hay estilos')
+                + (cl !== 'TODOS' ? ' de <b>' + esc(cl) + '</b>' : '')
                 + (st !== 'TODAS' ? ' en <b>' + esc(st) + '</b>' : '') + '.</div>';
     return;
   }
@@ -3325,7 +3444,7 @@ function pintarBQ(){
 
   var h = '<div class="banda"><div>' + res.length
         + (t.length >= 2 ? ' estilo(s) encontrado(s)' : ' estilo(s)') + '</div>'
-        + '<div class="sub">' + (st === 'TODAS' ? 'todas las fases' : esc(st)) + '</div></div>'
+        + '<div class="sub">' + (cl !== 'TODOS' ? esc(cl) + ' &middot; ' : '') + (st === 'TODAS' ? 'todas las fases' : esc(st)) + '</div></div>'
         + '<div class="caja">';
   for(var j=0;j<tope.length;j++) h += filaBQ(tope[j]);
   h += '</div>';
@@ -3350,6 +3469,7 @@ function filtradosBQ(){
   var res = [];
   for(var i=0;i<BQ.filas.length;i++){
     var f = BQ.filas[i];
+    if(clienteBQ() !== 'TODOS' && (f.cliente || '(sin cliente)') !== clienteBQ()) continue;
     if(st !== 'TODAS' && f.status !== st) continue;
     if(t.length >= 2 && f.busq.indexOf(t) === -1) continue;
     res.push(f);
@@ -3387,6 +3507,7 @@ function serialExcel(txt){
 function textoFiltroBQ(){
   if(BQ.soloSinMin) return 'estilos sin minutaje o en 0';
   var p = [];
+  if(clienteBQ() !== 'TODOS') p.push(clienteBQ());
   var st = document.getElementById('bqEstado').value || 'TODAS';
   if(st !== 'TODAS') p.push(st);
   var t = document.getElementById('bqTexto').value.trim();
@@ -3931,6 +4052,7 @@ function abrirEntregados(){
   document.getElementById('pBuscar').style.display = 'block';
   document.getElementById('btnAtras').style.display = 'block';
   document.getElementById('bqFaseCel').style.display = 'none';
+    ['bqCliCel','bqTot'].forEach(function(x){ document.getElementById(x).style.display = 'none'; });
   document.getElementById('btnExcel').style.display = 'none';   // inspeccion solo consulta
   document.getElementById('bqAviso').innerHTML = '';
   document.getElementById('bqTexto').value = '';
@@ -4448,7 +4570,7 @@ function filaComercial(f){
     +     '<div class="fl1"><span class="liv">' + esc(f.lives) + '</span>'
     +       (f.fase ? '<span class="dt1">' + esc(f.fase) + '</span>' : '') + '</div>'
     +     (l2 ? '<div class="fl2">' + l2 + '</div>' : '')
-    +     (f.espera ? '<div class="esperaLinea">&#9203; Llega ' + esc(f.esperaLlega || '-')
+    +     (f.espera ? '<div class="esperaLinea">&#9203; ' + (f.esperaLlega ? 'Llega ' + esc(f.esperaLlega) : 'Sin fecha de llegada')
                     + (f.esperaMotivo ? ' &middot; ' + esc(f.esperaMotivo) : '')
                     + (f.fechaCom ? ' &middot; entrega ' + esc(f.fechaCom) : '') + '</div>' : '')
     +   '</div>'
@@ -4480,7 +4602,7 @@ function verFichaComercial(orden){
         +   '<div class="fdest">'
         +     '<div class="fdfila">'
         +       (d.espera ? '<div class="fdi mal"><div class="fdl">En espera de ' + esc(textoEspera(d.espera)) + '</div>'
-                          + '<div class="fdv">llega ' + esc(d.esperaLlega || '-') + '</div></div>' : '')
+                          + '<div class="fdv">' + (d.esperaLlega ? 'llega ' + esc(d.esperaLlega) : 'sin fecha de llegada') + '</div></div>' : '')
         +       ((!d.fechaCom && norm(d.status) === 'ENTREGADO') ? ''
                  : '<div class="fdi' + (d.fechaCom ? '' : ' mal') + '"><div class="fdl">Fecha comercial</div>'
                  + '<div class="fdv">' + (d.fechaCom ? esc(d.fechaCom) : 'POR CONFIRMAR') + '</div></div>') + '</div>'
@@ -4955,7 +5077,7 @@ function verNuevos(){
       +   '<span style="font-size:11px;color:#5f6368">T ' + esc(x.talla) + '</span></td>'
       + '<td>' + esc(x.freq) + '</td>'
       + '<td><input type="date" id="fx_' + x.orden + '" value="' + esc(x.iso) + '"></td>'
-      + '<td><input type="date" class="fcom" id="fc_' + x.orden + '" value="' + esc(x.iso) + '"></td>'
+      + '<td><input type="date" class="fcom" id="fc_' + x.orden + '" value="' + esc(x.iso) + '" onchange="despachoSigue(\'' + x.orden + '\',' + (x.confirmada ? 1 : 0) + ')"></td>'
       + '<td><button id="cf_' + x.orden + '" onclick="confirmar(this,\'' + x.orden + '\')">CONFIRMAR</button></td>'
       + '</tr>';
   }
@@ -4966,6 +5088,12 @@ function verNuevos(){
     + '<b>tocalo</b> para abrir su ficha.</div>'
     + '</div></div></div>';
   abrirModal(h);
+}
+
+/* la fecha para Comercial mueve el despacho si no estaba confirmado o si quedaria despues; se puede adelantar */
+function despachoSigue(orden, confirmada){
+  var c = document.getElementById('fc_' + orden), x = document.getElementById('fx_' + orden);
+  if(c && x && c.value && (!confirmada || !x.value || x.value > c.value)) x.value = c.value;
 }
 
 function confirmar(btn, orden){
@@ -5304,7 +5432,7 @@ function cuerpoFicha(d){
        + '<button class="bReg" style="flex:1" onclick="panelRegistrar()">REGISTRAR</button>'
        + '</div>';
   } else {
-    h += seccionComercial(d);
+    h += lineaEspera(d);
     h += '<div class="fbtns">'
        + '<button class="bReg" onclick="panelRegistrar()">REGISTRAR</button>'
        + '<button class="bEdi" onclick="panelEditar()">&#9881; EDITAR</button>'
@@ -5381,6 +5509,9 @@ function panelRegistrar(){
     for(var k=0;k<ac.length;k++) h += opcion(ac[k]);
     h += '</div>';
   }
+
+  // Comercial: fecha para Comercial y espera del cliente, debajo de Novedades
+  h += seccionComercial(d);
 
   // los avios los registra Desarrollo; no mueven el status
   if(!AREA){
@@ -6075,7 +6206,8 @@ function guardarEdi(btn){
     var vCom = document.getElementById('e_' + iCom).value;
     var vXf  = iXf >= 0 ? document.getElementById('e_' + iXf).value : '';
     if(eCom.valor && !vCom){ alert('La fecha para Comercial no se puede dejar vacia: ya se la dieron.'); return; }
-    if(vCom && vXf && vCom < vXf){
+    var cambiaXf = cambios.some(function(x){ return x.campo === 'XF REAL'; });
+    if(cambiaXf && vCom && vXf && vCom < vXf){
       alert('La fecha para Comercial no puede ser antes que la fecha de despacho del WIP.\n\nTiene que ser igual o despues.');
       return;
     }
@@ -6186,15 +6318,23 @@ function cambiarFechaEspera(btn, orden){
    llega. Si ya esta en espera: cambiarla, o marcar que llego. */
 function textoEspera(t){ return t === 'PINNED' ? 'pinned' : (t === 'TELA' ? 'tela' : 'avios'); }
 
+// en la ficha solo se informa la espera (los botones estan en REGISTRAR)
+function lineaEspera(d){
+  if(AREA || SOLO_VER || d.analista || !d.espera) return '';
+  return '<div class="comEspera" style="margin-top:14px">&#9203; En espera de <b>' + esc(textoEspera(d.espera)) + '</b> del cliente'
+       + (d.esperaLlega ? ' &middot; llega <b>' + esc(d.esperaLlega) + '</b>' : ' &middot; sin fecha de llegada')
+       + (d.esperaMotivo ? '<br><span>' + esc(d.esperaMotivo) + '</span>' : '') + '</div>';
+}
+
 function seccionComercial(d){
   if(AREA || SOLO_VER || !(window.WM && WM.des) || d.analista || d.faltaCom) return '';
-  var h = '<div class="rot" style="margin-top:18px">Comercial</div><div class="comBox">'
+  var h = '<div class="rot">Comercial</div>'
     + '<div class="comEstado">' + (d.fechaCom
         ? 'Fecha para Comercial: <b>' + esc(d.fechaCom) + '</b>'
         : '<b style="color:var(--alerta)">Sin fecha para Comercial</b>') + '</div>';
   if(d.espera){
     h += '<div class="comEspera">&#9203; En espera de <b>' + esc(textoEspera(d.espera)) + '</b> del cliente'
-       + ' &middot; llega <b>' + esc(d.esperaLlega || '-') + '</b>'
+       + (d.esperaLlega ? ' &middot; llega <b>' + esc(d.esperaLlega) + '</b>' : ' &middot; sin fecha de llegada')
        + (d.esperaMotivo ? '<br><span>' + esc(d.esperaMotivo) + '</span>' : '') + '</div>';
   }
   h += '<div class="opcs">'
@@ -6208,7 +6348,7 @@ function seccionComercial(d){
             : 'Poner en espera<br><small>avios, tela o pinned del cliente</small>') + '</button>')
     + (d.espera ? '<button class="opc" onclick="llegoEspera(this)">Llego ' + esc(textoEspera(d.espera))
         + '<br><small>sale de espera</small></button>' : '')
-    + '</div></div>';
+    + '</div>';
   return h;
 }
 
@@ -6217,10 +6357,12 @@ function panelFechaCom(){
   document.getElementById('fcuerpo').innerHTML =
       '<div class="rot">' + (mod ? 'Modificar la fecha para Comercial' : 'Ingresar la fecha para Comercial') + '</div>'
     + campo('Fecha para Comercial', '<input type="date" id="cFechaCom" value="' + esc(aISO(d.fechaCom || d.xf)) + '">')
-    + '<div class="hint">Igual o despues que la fecha del WIP (' + esc(d.xf || 'sin fecha') + '). '
+    + '<div class="hint">' + (d.confirmada
+        ? 'El despacho confirmado (' + esc(d.xf || 'sin fecha') + ') se queda, salvo que esta fecha sea antes: ahi pasa a ser la misma. '
+        : 'El despacho (' + esc(d.xf || 'sin fecha') + ') todavia no esta confirmado: pasa a ser la misma fecha. ')
     +   'Comercial la ve en Seguimiento de protos.</div>'
     + (mod ? campo('Motivo del cambio (obligatorio: Comercial lo ve)', '<textarea id="cFechaComMot" rows="2"></textarea>') : '')
-    + '<div class="fbtns"><button class="bEdi" onclick="volverFicha()">Cancelar</button>'
+    + '<div class="fbtns"><button class="bEdi" onclick="panelRegistrar()">Cancelar</button>'
     + '<button class="bReg" onclick="guardarFechaCom(this)">' + (mod ? 'GUARDAR CAMBIO' : 'GUARDAR FECHA') + '</button></div>';
 }
 
@@ -6230,13 +6372,13 @@ function guardarFechaCom(btn){
   var mo = document.getElementById('cFechaComMot'), motivo = mo ? mo.value.trim() : '';
   if(!v){ alert('Pon la fecha para Comercial.'); return; }
   var xfIso = aISO(d.xf);
-  if(xfIso && v < xfIso){ alert('La fecha para Comercial no puede ser antes que la fecha del WIP (' + d.xf + ').'); return; }
+  var sigue = v !== xfIso && (!xfIso || !d.confirmada || v < xfIso);   // igual que la base (wm_editar)
   if(d.fechaCom && v === aISO(d.fechaCom)){ alert('Es la misma fecha que ya tiene.'); return; }
   if(d.fechaCom && !motivo){ alert('Escribe el motivo del cambio: Comercial lo va a ver.'); if(mo) mo.focus(); return; }
   var txt = '¿Estas seguro?\n\n'
     + (d.fechaCom ? 'Vas a cambiar la fecha para Comercial de ' + d.fechaCom + ' a ' + aDMA(v)
                   : 'Vas a confirmar a Comercial la fecha ' + aDMA(v))
-    + ' para ' + d.lives + ' (' + d.cliente + ').\nComercial la va a poder ver en Seguimiento de protos.';
+    + ' para ' + d.lives + ' (' + d.cliente + ').' + (sigue ? '\nEl despacho tambien pasa al ' + aDMA(v) + '.' : '') + '\nComercial la va a poder ver en Seguimiento de protos.';
   if(!confirm(txt)) return;
   var orden = d.orden;
   var p = { orden:orden, cambios:[{ campo:'FECHA_COM', valor:v }], motivo:motivo, usuario:usuario };
@@ -6262,10 +6404,11 @@ function panelEspera(){
     + campo('Que se espera', sel)
     + campo('Motivo (Comercial lo ve)', '<textarea id="eMot" rows="2" placeholder="Ej.: espera de elasticos que tiene que enviar el cliente">'
         + esc(d.esperaMotivo || '') + '</textarea>')
-    + campo('Fecha en que llega', '<input type="date" id="eLlega" value="' + esc(aISO(d.esperaLlega)) + '">')
+    + campo('Fecha en que llega (opcional)', '<input type="date" id="eLlega" value="' + esc(aISO(d.esperaLlega)) + '">')
     + '<div class="hint">Mientras este en espera, el estilo sale del aviso de estilos sin fecha para Comercial, '
-    +   'y Comercial lo ve en su seccion de espera. El dia que llega, el programa te avisa para revisarlo.</div>'
-    + '<div class="fbtns"><button class="bEdi" onclick="volverFicha()">Cancelar</button>'
+    +   'y Comercial lo ve en su seccion de espera. Si sabes cuando llega, pon la fecha y el programa te avisa ese dia; '
+    +   'si no, dejala vacia: queda en espera hasta que marques que llego.</div>'
+    + '<div class="fbtns"><button class="bEdi" onclick="panelRegistrar()">Cancelar</button>'
     + '<button class="bReg" onclick="guardarEspera(this)">GUARDAR</button></div>';
 }
 
@@ -6276,7 +6419,6 @@ function guardarEspera(btn){
             motivo:document.getElementById('eMot').value.trim(),
             fecha:document.getElementById('eLlega').value, usuario:usuario };
   if(!p.motivo){ alert('Escribe el motivo: Comercial lo va a ver.'); document.getElementById('eMot').focus(); return; }
-  if(!p.fecha){ alert('Pon la fecha en que llega.'); return; }
   p.token = tokenPara(btn, p);
   btn.disabled = true; btn.textContent = 'Guardando...';
   var w = conEspera(btn, 'REINTENTAR',
@@ -7718,7 +7860,7 @@ var WIP={
   exporta:function(){
     if(!PE.filas||!PE.filas.length)throw new Error('el programa todavía está cargando');
     var L=visibles();if(!L.length)throw new Error('no hay nada con ese filtro');
-    var fl=[];if(PE.semana!=='TODAS')fl.push(PE.semana==='SIN FECHA'?'Sin fecha de despacho':'Semana '+PE.semana);if(PE.status!=='TODOS')fl.push(etiquetaStatus(PE.status));
+    var fl=[];if(PE.porCortar)fl.push('Por cortar');if(PE.semana!=='TODAS')fl.push(PE.semana==='SIN FECHA'?'Sin fecha de despacho':'Semana '+PE.semana);if(PE.status!=='TODOS')fl.push(etiquetaStatus(PE.status));
     var q=(document.getElementById('buscaPE')||{}).value;if(q&&q.trim())fl.push('Búsqueda "'+q.trim()+'"');
     var lbl=fl.length?fl.join(' · '):'Todo el programa';
     var cant=function(f){return typeof f.cant==='number'?f.cant:0;},mins=function(f){var m=Number(f.minutos);return (f.minutos===''||f.minutos==null||isNaN(m))?null:m*cant(f);};
