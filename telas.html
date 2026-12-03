@@ -785,6 +785,37 @@ details.help b{color:#333;}
   .tscroll{max-height:none;overflow:visible;}
 }
 </style>
+<!-- ===== lives-menu v1 · 2026-12-03 · tarjetas de menu con el formato del portal de Sistemas (colores, icono, Abrir y circulo). Solo aspecto. ===== -->
+<style id="lsMenuCss">
+#s-menu>.menu{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))!important;gap:30px 26px!important;max-width:none!important;margin:20px 0 8px!important;padding-left:8px}
+#s-menu .mbtn{--a:15,122,90;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;min-height:230px;grid-column:auto!important;padding:26px 26px 22px 30px!important;overflow:visible;border:1px solid #e3eae8;border-top:4px solid rgb(var(--a));border-radius:16px;background:linear-gradient(135deg,transparent 0 62%,rgba(14,59,54,.035) 62% 100%),#fff;box-shadow:-8px 0 0 -2px rgba(var(--a),.16),0 4px 14px rgba(14,59,54,.08);font-family:"Segoe UI",Roboto,sans-serif;text-align:left;cursor:pointer;transition:transform .15s,box-shadow .15s,background-color .15s}
+#s-menu .mbtn:nth-child(1){--a:15,122,90}
+#s-menu .mbtn:nth-child(2){--a:180,83,9}
+#s-menu .mbtn:nth-child(3){--a:16,185,129}
+#s-menu .mbtn:nth-child(4){--a:78,107,120}
+#s-menu .mbtn:nth-child(5){--a:245,158,11}
+#s-menu .mbtn:nth-child(6){--a:220,38,38}
+#s-menu .mbtn:hover{transform:translateY(-3px);background:linear-gradient(135deg,transparent 0 62%,rgba(14,59,54,.035) 62% 100%),linear-gradient(rgba(var(--a),.1),rgba(var(--a),.1)),#fff;box-shadow:-8px 0 0 -2px rgba(var(--a),.45),0 12px 24px rgba(14,59,54,.14)}
+#s-menu .mbtn:active{transform:scale(.98)}
+#s-menu .mbtn:focus-visible{outline:2px solid rgb(var(--a));outline-offset:3px}
+#s-menu .mbtn[hidden],#s-menu .mbtn.oculto{display:none!important}
+#s-menu .mbtn::before{display:none!important}
+#s-menu .mbtn .tira,#s-menu .mbtn .top{display:none!important}
+#s-menu .mbtn .t{padding:0;margin:0 0 6px;font-size:20px;font-weight:700;line-height:1.3;color:#1f2d2a;text-align:left}
+#s-menu .mbtn .d{padding:0;margin:0;font-size:13px;font-weight:400;line-height:1.4;color:#5f726c;text-align:left;opacity:1}
+.lsmIco{width:42px;height:42px;flex:none;margin:0 0 18px -5px;fill:none;stroke:rgb(var(--a));stroke-width:3;stroke-linejoin:round}
+.lsmPie{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:auto;padding-top:14px}
+.lsmAcc{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:rgb(var(--a))}
+.lsmAcc svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.4}
+.lsmCir{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:rgba(var(--a),.12);color:rgb(var(--a))}
+.lsmCir svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+@media screen{body:has(#s-menu.on){background:linear-gradient(120deg,rgba(255,255,255,.7) 0 18%,transparent 18% 100%),linear-gradient(300deg,rgba(14,59,54,.04) 0 14%,transparent 14% 100%),linear-gradient(60deg,transparent 0 72%,rgba(255,255,255,.7) 72% 80%,transparent 80% 100%),#eef3f3;background-attachment:fixed}}
+@media screen{html[data-tema="oscuro"] #s-menu .mbtn{background:linear-gradient(135deg,transparent 0 62%,rgba(255,255,255,.03) 62% 100%),#112a25!important;border-right-color:#28463f!important;border-bottom-color:#28463f!important;border-left-color:#28463f!important}html[data-tema="oscuro"] #s-menu .mbtn .t{color:#e3ece9!important}html[data-tema="oscuro"] #s-menu .mbtn .d{color:#9bb1aa!important}}
+@media screen{html[data-tema="oscuro"][data-tema] body:has(#s-menu.on){background:#0a1c19!important}html[data-tema="oscuro"][data-tema] body #s-menu .mbtn{border-color:rgb(var(--a)) #28463f #28463f!important}html[data-tema="oscuro"][data-tema] #s-menu .mbtn .lsmAcc,html[data-tema="oscuro"][data-tema] #s-menu .mbtn .lsmCir,html[data-tema="oscuro"][data-tema] #s-menu .mbtn .lsmIco{color:rgb(var(--a))!important;stroke:rgb(var(--a))}html[data-tema="oscuro"][data-tema] .lsmAcc{stroke:none!important}html[data-tema="oscuro"][data-tema] body #s-menu .mbtn:nth-child(1){--a:52,192,143}html[data-tema="oscuro"][data-tema] body #s-menu .mbtn:nth-child(2){--a:240,150,80}html[data-tema="oscuro"][data-tema] body #s-menu .mbtn:nth-child(4){--a:140,172,186}html[data-tema="oscuro"][data-tema] body #s-menu .mbtn:nth-child(6){--a:248,113,113}}
+@media(max-width:760px){#s-menu>.menu{grid-template-columns:1fr!important;gap:18px!important;margin-top:8px!important}#s-menu .mbtn{min-height:0}}
+#s-menu .mbtn .in{padding:0;flex:none}
+#s-menu .mbtn .n{padding-top:8px;margin:0}
+</style>
 </head>
 <body>
 
@@ -813,30 +844,27 @@ details.help b{color:#333;}
   <!-- ==================== MENÚ ==================== -->
   <div class="scr on" id="s-menu">
     <div class="menu" id="menu" style="visibility:hidden">
-      <button class="mbtn a" id="mbIng" onclick="ir('ingreso')">
+      <button class="mbtn a" id="mbIng" onclick="ir('ingreso')"><svg class="lsmIco" viewBox="0 0 42 42" aria-hidden="true"><path d="M25 5H12a4 4 0 0 0-4 4v24a4 4 0 0 0 4 4h18a4 4 0 0 0 4-4V14zM25 5v9h9"/></svg>
         <div class="top"></div>
         <div class="in">
           <div class="t">Registrar tela</div>
           <div class="d">Ingresar un bulto que acaba de llegar, después de pesarlo.</div>
           <div class="n off" id="nIng">Ingreso de tela</div>
-        </div>
-      </button>
-      <button class="mbtn b" onclick="ir('busqueda')">
+        </div><span class="lsmPie" aria-hidden="true"><span class="lsmAcc">Abrir<svg viewBox="0 0 14 14"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span><span class="lsmCir"><svg viewBox="0 0 14 14"><path d="M5 2.5 9.5 7 5 11.5"/></svg></span></span></button>
+      <button class="mbtn b" onclick="ir('busqueda')"><svg class="lsmIco" viewBox="0 0 42 42" aria-hidden="true"><path d="M25 5H12a4 4 0 0 0-4 4v24a4 4 0 0 0 4 4h18a4 4 0 0 0 4-4V14zM25 5v9h9"/></svg>
         <div class="top"></div>
         <div class="in">
           <div class="t">Búsqueda de tela</div>
           <div class="d">Ver todo el almacén y filtrar por partida, color, artículo o grupo.</div>
           <div class="n off" id="nBus">Cargando…</div>
-        </div>
-      </button>
-      <button class="mbtn c" onclick="ir('devolucion')">
+        </div><span class="lsmPie" aria-hidden="true"><span class="lsmAcc">Abrir<svg viewBox="0 0 14 14"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span><span class="lsmCir"><svg viewBox="0 0 14 14"><path d="M5 2.5 9.5 7 5 11.5"/></svg></span></span></button>
+      <button class="mbtn c" onclick="ir('devolucion')"><svg class="lsmIco" viewBox="0 0 42 42" aria-hidden="true"><path d="M25 5H12a4 4 0 0 0-4 4v24a4 4 0 0 0 4 4h18a4 4 0 0 0 4-4V14zM25 5v9h9"/></svg>
         <div class="top"></div>
         <div class="in">
           <div class="t">Devolución de tela</div>
           <div class="d" id="dDev">Telas marcadas para salir del almacén.</div>
           <div class="n off" id="nDev">Cargando…</div>
-        </div>
-      </button>
+        </div><span class="lsmPie" aria-hidden="true"><span class="lsmAcc">Abrir<svg viewBox="0 0 14 14"><path d="M1 7h11M8 3l4 4-4 4"/></svg></span><span class="lsmCir"><svg viewBox="0 0 14 14"><path d="M5 2.5 9.5 7 5 11.5"/></svg></span></span></button>
     </div>
 
     <details class="help">
